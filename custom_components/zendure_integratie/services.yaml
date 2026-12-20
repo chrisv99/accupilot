@@ -1,0 +1,61 @@
+geef_opdracht:
+  fields:
+    modus:
+      required: true
+      selector:
+        select:
+          options:
+            - Standby
+            - Handmatig
+            - Nul op de meter
+            - Alleen laden
+            - Alleen ontladen
+            - Snel laden
+            - Snel ontladen
+    vermogen:
+      selector:
+        number:
+          min: -12000
+          max: 12000
+          unit_of_measurement: W
+          mode: box
+    duur:
+      required: true
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    reden:
+      selector:
+        text:
+stop_opdracht:
+zet_tellers:
+  fields:
+    energie_import:
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: any
+          unit_of_measurement: kWh
+          mode: box
+    energie_export:
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: any
+          unit_of_measurement: kWh
+          mode: box
+regeldetails:
+  fields:
+    aantal:
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 5000
+          mode: box

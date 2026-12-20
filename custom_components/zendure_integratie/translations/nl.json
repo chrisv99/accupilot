@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zendure-batterij toevoegen",
+        "description": "De integratie begint met meelezen. Ze stuurt pas iets als je de schakelaar Sturing aanzet.",
+        "data": {
+          "ip_adres": "IP-adres van de batterij",
+          "p1_sensor": "P1-vermogen",
+          "fase_stroom_sensor": "Stroom op de fase van de batterij",
+          "fase_spanning_sensor": "Spanning op die fase",
+          "max_fasestroom": "Maximale fasestroom",
+          "start_import": "Beginstand geladen",
+          "start_export": "Beginstand ontladen"
+        },
+        "data_description": {
+          "ip_adres": "Geef de batterij in je router een vast adres.",
+          "p1_sensor": "Actueel vermogen van het hele huis: positief bij afname, negatief bij teruglevering.",
+          "fase_stroom_sensor": "Optioneel, voor fasebewaking. Moet negatief worden bij teruglevering.",
+          "fase_spanning_sensor": "Optioneel. Zonder sensor wordt met 230 V gerekend.",
+          "max_fasestroom": "Wordt alleen gebruikt als je een fasestroom hebt gekozen. Blijf onder je zekering.",
+          "start_import": "Bijvoorbeeld de stand van Energie Import bij Gielz.",
+          "start_export": "Bijvoorbeeld de stand van Energie Export bij Gielz."
+        }
+      },
+      "reconfigure": {
+        "title": "Bronnen wijzigen",
+        "description": "Tijdens het opslaan staat de batterij even stil.",
+        "data": {
+          "ip_adres": "IP-adres van de batterij",
+          "p1_sensor": "P1-vermogen",
+          "fase_stroom_sensor": "Stroom op de fase van de batterij",
+          "fase_spanning_sensor": "Spanning op die fase"
+        },
+        "data_description": {
+          "ip_adres": "Geef de batterij in je router een vast adres.",
+          "p1_sensor": "Actueel vermogen van het hele huis: positief bij afname, negatief bij teruglevering.",
+          "fase_stroom_sensor": "Optioneel, voor fasebewaking. Moet negatief worden bij teruglevering.",
+          "fase_spanning_sensor": "Optioneel. Zonder sensor wordt met 230 V gerekend."
+        }
+      }
+    },
+    "error": {
+      "niet_bereikbaar": "Op dit adres antwoordt geen batterij. Controleer het IP-adres en of de lokale API aanstaat."
+    },
+    "abort": {
+      "already_configured": "De integratie is al ingesteld.",
+      "andere_batterij": "Op dit adres zit een andere batterij.",
+      "reconfigure_successful": "Opgeslagen.",
+      "single_instance_allowed": "De integratie is al ingesteld."
+    }
+  },
+  "services": {
+    "geef_opdracht": {
+      "name": "Opdracht geven",
+      "description": "Laat de batterij tijdelijk iets anders doen dan de gekozen modus. Daarna gaat hij vanzelf terug.",
+      "fields": {
+        "modus": {
+          "name": "Modus",
+          "description": "Wat de batterij moet doen."
+        },
+        "vermogen": {
+          "name": "Vermogen",
+          "description": "Verplicht bij Handmatig (negatief is ontladen). Bij snel laden en ontladen kun je er een lager vermogen mee kiezen."
+        },
+        "duur": {
+          "name": "Duur",
+          "description": "Na zoveel minuten vervalt de opdracht."
+        },
+        "reden": {
+          "name": "Reden",
+          "description": "Komt in het logboek."
+        }
+      }
+    },
+    "stop_opdracht": {
+      "name": "Opdracht stoppen",
+      "description": "Ga meteen terug naar de gekozen modus."
+    },
+    "zet_tellers": {
+      "name": "Tellerstanden instellen",
+      "description": "Neem de standen van een ander pakket over.",
+      "fields": {
+        "energie_import": {
+          "name": "Energie import",
+          "description": "Totaal geladen."
+        },
+        "energie_export": {
+          "name": "Energie export",
+          "description": "Totaal ontladen."
+        }
+      }
+    },
+    "regeldetails": {
+      "name": "Regeldetails opvragen",
+      "description": "Geeft de laatste wijzigingen van het vermogen, met de reden. Ze blijven 48 uur bewaard.",
+      "fields": {
+        "aantal": {
+          "name": "Aantal",
+          "description": "Hoeveel regels je wilt zien."
+        }
+      }
+    }
+  }
+}

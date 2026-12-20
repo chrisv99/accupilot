@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Zendure battery",
+        "description": "The integration starts by only watching. It controls nothing until you turn on the Sturing (control) switch.",
+        "data": {
+          "ip_adres": "Battery IP address",
+          "p1_sensor": "P1 power",
+          "fase_stroom_sensor": "Current on the battery's phase",
+          "fase_spanning_sensor": "Voltage on that phase",
+          "max_fasestroom": "Maximum phase current",
+          "start_import": "Initial energy charged",
+          "start_export": "Initial energy discharged"
+        },
+        "data_description": {
+          "ip_adres": "Give the battery a fixed address in your router.",
+          "p1_sensor": "Current power of the whole house: positive when importing, negative when exporting.",
+          "fase_stroom_sensor": "Optional, for phase protection. Must turn negative when exporting.",
+          "fase_spanning_sensor": "Optional. Without a sensor, 230 V is assumed.",
+          "max_fasestroom": "Only used if you selected a phase current. Stay below your fuse rating.",
+          "start_import": "For example the Gielz import total.",
+          "start_export": "For example the Gielz export total."
+        }
+      },
+      "reconfigure": {
+        "title": "Change sources",
+        "description": "The battery pauses briefly while saving.",
+        "data": {
+          "ip_adres": "Battery IP address",
+          "p1_sensor": "P1 power",
+          "fase_stroom_sensor": "Current on the battery's phase",
+          "fase_spanning_sensor": "Voltage on that phase"
+        },
+        "data_description": {
+          "ip_adres": "Give the battery a fixed address in your router.",
+          "p1_sensor": "Current power of the whole house: positive when importing, negative when exporting.",
+          "fase_stroom_sensor": "Optional, for phase protection. Must turn negative when exporting.",
+          "fase_spanning_sensor": "Optional. Without a sensor, 230 V is assumed."
+        }
+      }
+    },
+    "error": {
+      "niet_bereikbaar": "No battery answers at this address. Check the IP address and whether the local API is enabled."
+    },
+    "abort": {
+      "already_configured": "The integration is already set up.",
+      "andere_batterij": "A different battery answers at this address.",
+      "reconfigure_successful": "Saved.",
+      "single_instance_allowed": "The integration is already set up."
+    }
+  },
+  "services": {
+    "geef_opdracht": {
+      "name": "Give command",
+      "description": "Temporarily make the battery do something other than the selected mode. It returns by itself afterwards.",
+      "fields": {
+        "modus": {
+          "name": "Mode",
+          "description": "What the battery should do."
+        },
+        "vermogen": {
+          "name": "Power",
+          "description": "Required for Handmatig (negative discharges). For fast charging and discharging it can select a lower power."
+        },
+        "duur": {
+          "name": "Duration",
+          "description": "The command expires after this many minutes."
+        },
+        "reden": {
+          "name": "Reason",
+          "description": "Shown in the logbook."
+        }
+      }
+    },
+    "stop_opdracht": {
+      "name": "Stop command",
+      "description": "Return to the selected mode immediately."
+    },
+    "zet_tellers": {
+      "name": "Set energy totals",
+      "description": "Take over the totals of another package.",
+      "fields": {
+        "energie_import": {
+          "name": "Energy import",
+          "description": "Total charged."
+        },
+        "energie_export": {
+          "name": "Energy export",
+          "description": "Total discharged."
+        }
+      }
+    },
+    "regeldetails": {
+      "name": "Get control details",
+      "description": "Returns the latest power changes and their reasons. They are kept for 48 hours.",
+      "fields": {
+        "aantal": {
+          "name": "Count",
+          "description": "How many rows to return."
+        }
+      }
+    }
+  }
+}

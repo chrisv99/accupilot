@@ -1,0 +1,754 @@
+# Dashboard bij de Zendure Integratie
+# Instellingen > Dashboards > Dashboard toevoegen > Nieuw dashboard vanaf nul.
+# Open het, kies potlood > ⋮ > Ruwe configuratie-editor en plak dit bestand.
+# Nodig: echarts-card (4 of nieuwer) en apexcharts-card.
+title: Zendure Integratie
+views:
+  - title: Overzicht
+    path: overzicht
+    icon: mdi:home-battery
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Batterij
+            icon: mdi:home-battery
+            badges:
+              - type: entity
+                entity: sensor.zendure_integratie_laadpercentage
+                color: "#01a180"
+              - type: entity
+                entity: sensor.zendure_integratie_toestand
+                color: "#01a180"
+          - type: markdown
+            content: >-
+              **Meelezen.** De integratie stuurt de batterij niet aan, maar laat
+              zien wat ze zou doen.
+            visibility:
+              - condition: state
+                entity: switch.zendure_integratie_sturing
+                state: "off"
+          - type: markdown
+            content: >-
+              **Let op:** {{ state_attr('binary_sensor.zendure_integratie_probleem', 'problemen') |
+              default([], true) | join(', ') }}
+            visibility:
+              - condition: state
+                entity: binary_sensor.zendure_integratie_probleem
+                state: "on"
+          - type: tile
+            entity: switch.zendure_integratie_sturing
+            name: Sturing
+            icon: mdi:steering
+            color: green
+            grid_options:
+              columns: 12
+            tap_action:
+              action: toggle
+              confirmation:
+                text: Sturing aan- of uitzetten? Zet Gielz uit voordat je de sturing aanzet.
+            icon_tap_action:
+              action: toggle
+              confirmation:
+                text: Sturing aan- of uitzetten? Zet Gielz uit voordat je de sturing aanzet.
+          - type: tile
+            entity: sensor.zendure_integratie_laadpercentage
+            name: Accu
+            icon: mdi:battery-medium
+            color: green
+            grid_options:
+              columns: 6
+            features:
+              - type: trend-graph
+                hours_to_show: 24
+          - type: tile
+            entity: sensor.zendure_integratie_vermogen
+            name: Vermogen
+            icon: mdi:battery-charging
+            color: teal
+            grid_options:
+              columns: 6
+            features:
+              - type: trend-graph
+                hours_to_show: 4
+          - type: tile
+            entity: sensor.zendure_integratie_berekend_vermogen
+            name: Berekend vermogen
+            icon: mdi:calculator
+            color: teal
+            grid_options:
+              columns: 12
+            state_content:
+              - state
+              - reden
+          - type: tile
+            entity: select.zendure_integratie_modus
+            name: Modus kiezen
+            icon: mdi:tune-variant
+            color: green
+            grid_options:
+              columns: 12
+            features:
+              - type: select-options
+          - type: tile
+            entity: number.zendure_integratie_handmatig_vermogen
+            name: Handmatig vermogen
+            icon: mdi:hand-back-right
+            color: green
+            grid_options:
+              columns: 12
+            features:
+              - type: numeric-input
+                style: slider
+            visibility:
+              - condition: state
+                entity: select.zendure_integratie_modus
+                state: Handmatig
+          - type: tile
+            entity: sensor.zendure_integratie_opdracht
+            name: Opdracht
+            icon: mdi:clipboard-text-clock
+            color: blue
+            grid_options:
+              columns: 12
+            state_content:
+              - state
+              - reden
+            visibility:
+              - condition: state
+                entity: sensor.zendure_integratie_opdracht
+                state_not: Geen
+          - type: tile
+            entity: sensor.zendure_integratie_beschikbare_energie
+            name: Beschikbaar
+            icon: mdi:lightning-bolt
+            color: green
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_benodigde_energie
+            name: Tot vol
+            icon: mdi:lightning-bolt-outline
+            color: green
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_resterend_ontladen
+            name: Nog ontladen
+            icon: mdi:timer-sand
+            color: orange
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.zendure_integratie_toestand
+                state: Ontladen
+          - type: tile
+            entity: sensor.zendure_integratie_resterend_laden
+            name: Nog laden
+            icon: mdi:timer-sand
+            color: green
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.zendure_integratie_toestand
+                state: Opladen
+          - type: tile
+            entity: sensor.zendure_integratie_soc_limiet
+            name: SOC-limiet
+            icon: mdi:battery-lock
+            color: grey
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.zendure_integratie_toestand
+                state: Standby
+          - type: tile
+            entity: sensor.zendure_integratie_meldingen
+            name: Meldingen
+            icon: mdi:alert-circle-outline
+            color: red
+            grid_options:
+              columns: 6
+          - type: custom:echarts-card
+            section_mode: true
+            layout: classic
+            modern_tooltip:
+              enabled: false
+            graph_span: 7d
+            update_interval: 5min
+            height: 240
+            grid_options:
+              columns: 12
+              rows: 6
+            header:
+              show: true
+              title: Laadpercentage (7 dagen)
+              show_states: false
+              colorize_states: false
+            now:
+              show: false
+            yaxis:
+              - id: p
+                decimals: 0
+            echarts_config:
+              animationDurationUpdate: 600
+              grid:
+                top: 28
+                bottom: 40
+                left: 56
+                right: 32
+                containLabel: false
+                outerBoundsMode: none
+              legend:
+                show: false
+              tooltip:
+                trigger: axis
+                backgroundColor: rgba(30,30,30,0.92)
+                borderWidth: 0
+                textStyle:
+                  color: "#e8e8e8"
+                formatter: >-
+                  [[[ return ps=>{const d=new Date(ps[0].value[0]);const
+                  t=d.toLocaleDateString("nl-NL",{weekday:"short"})+"
+                  "+d.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});return
+                  t+"<br/>Laadpercentage: <b>"+Math.round(ps[0].value[1])+" %</b>";};
+                  ]]]
+              xAxis:
+                axisLine:
+                  lineStyle:
+                    color: rgba(128,128,128,0.35)
+                axisLabel:
+                  color: "#9e9e9e"
+                  fontSize: 11
+                  margin: 14
+                splitLine:
+                  show: false
+              yAxis:
+                - type: value
+                  min: 0
+                  max: 100
+                  interval: 25
+                  axisLabel:
+                    color: "#9e9e9e"
+                    fontSize: 11
+                    formatter: "{value}%"
+                    margin: 14
+                  splitLine:
+                    lineStyle:
+                      color: rgba(128,128,128,0.2)
+            series:
+              - entity: sensor.zendure_integratie_laadpercentage
+                name: Laadpercentage
+                type: line
+                yaxis_id: p
+                show:
+                  legend_value: false
+                  in_legend: false
+                group_by:
+                  func: avg
+                  duration: 30min
+                echarts_config:
+                  smooth: 0.6
+                  showSymbol: false
+                  lineStyle:
+                    width: 2
+                    color: "#5DCAA5"
+                  itemStyle:
+                    color: "#5DCAA5"
+                  areaStyle:
+                    color:
+                      type: linear
+                      x: 0
+                      "y": 0
+                      x2: 0
+                      y2: 1
+                      colorStops:
+                        - offset: 0
+                          color: rgba(93,202,165,0.55)
+                        - offset: 1
+                          color: rgba(93,202,165,0.05)
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energie & rendement
+            icon: mdi:transmission-tower
+          - type: tile
+            entity: sensor.zendure_integratie_p1_vermogen
+            name: P1-vermogen
+            icon: mdi:home-lightning-bolt
+            color: red
+            grid_options:
+              columns: 12
+            features:
+              - type: trend-graph
+                hours_to_show: 4
+          - type: tile
+            entity: sensor.zendure_integratie_energie_import
+            name: Totaal in
+            icon: mdi:battery-arrow-down
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_energie_export
+            name: Totaal uit
+            icon: mdi:battery-arrow-up
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_geladen_vandaag
+            name: Vandaag in
+            icon: mdi:battery-arrow-down
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_ontladen_vandaag
+            name: Vandaag uit
+            icon: mdi:battery-arrow-up
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_rendement_laden
+            name: Laden (24u)
+            icon: mdi:speedometer
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_rendement_ontladen
+            name: Ontladen (24u)
+            icon: mdi:speedometer
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_rte
+            name: Heen en terug
+            icon: mdi:percent
+            color: green
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_nul_import_vandaag
+            name: Nul import
+            icon: mdi:leaf
+            color: green
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Techniek
+            icon: mdi:cog-outline
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.zendure_integratie_omvormer_temperatuur
+            name: Omvormer
+            icon: mdi:thermometer
+            color: deep-orange
+            grid_options:
+              columns: 6
+            features:
+              - type: trend-graph
+                hours_to_show: 24
+          - type: tile
+            entity: sensor.zendure_integratie_batterij_temperatuur
+            name: Batterij
+            icon: mdi:thermometer
+            color: deep-orange
+            grid_options:
+              columns: 6
+            features:
+              - type: trend-graph
+                hours_to_show: 24
+          - type: tile
+            entity: sensor.zendure_integratie_relais_vandaag
+            name: Relais vandaag
+            icon: mdi:swap-vertical-bold
+            color: grey
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_celbalans
+            name: Celbalans
+            icon: mdi:scale-balance
+            color: grey
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_opslagmodus
+            name: Opslagmodus
+            icon: mdi:floppy
+            color: grey
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_flash_schrijfacties
+            name: Naar Flash
+            icon: mdi:floppy
+            color: grey
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_laatste_kalibratie_dagen
+            name: Sinds kalibratie
+            icon: mdi:battery-sync
+            color: grey
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.zendure_integratie_signaalsterkte
+            name: Wifi
+            icon: mdi:wifi
+            color: grey
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wat is er gebeurd
+            icon: mdi:history
+          - type: tile
+            entity: sensor.zendure_integratie_laatste_actie
+            name: Laatste actie
+            icon: mdi:history
+            color: blue
+            grid_options:
+              columns: 12
+            vertical: false
+          - type: logbook
+            target:
+              entity_id: select.zendure_integratie_modus
+            hours_to_show: 24
+            grid_options:
+              columns: 12
+              rows: 10
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Vandaag
+            icon: mdi:chart-areaspline
+          - type: heading
+            heading: Live (15 minuten)
+            icon: mdi:pulse
+            heading_style: subtitle
+          - type: custom:apexcharts-card
+            graph_span: 15min
+            update_interval: 5sec
+            stacked: true
+            cache: false
+            grid_options:
+              columns: full
+              rows: auto
+            header:
+              show: false
+            apex_config:
+              chart:
+                height: 150px
+              grid:
+                show: true
+                strokeDashArray: 0
+                borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
+              legend:
+                show: true
+                position: top
+                horizontalAlign: left
+              markers:
+                size: 0
+                hover:
+                  size: 0
+              tooltip:
+                x:
+                  show: false
+                  format: "HH:mm:ss"
+              xaxis:
+                axisTicks:
+                  show: false
+                labels:
+                  show: false
+                  style:
+                    colors: grey
+            yaxis:
+              - id: energie
+                decimals: 0
+            series:
+              - entity: sensor.zendure_integratie_vermogen
+                name: Batterij
+                type: area
+                color: "#01a180"
+                opacity: 0.35
+                stroke_width: 2
+                yaxis_id: energie
+                float_precision: 0
+                extend_to: now
+                show:
+                  in_header: false
+                  in_legend: true
+                transform: "return -x;"
+                group_by:
+                  func: avg
+                  duration: 5sec
+              - entity: sensor.zendure_integratie_huisvraag
+                name: Huisvraag
+                type: area
+                color: "#c0c0c2"
+                opacity: 0.3
+                stroke_width: 0
+                yaxis_id: energie
+                float_precision: 0
+                extend_to: now
+                show:
+                  in_header: false
+                  in_legend: true
+                group_by:
+                  func: avg
+                  duration: 5sec
+          - type: heading
+            heading: Hele dag
+            icon: mdi:calendar-today
+            heading_style: subtitle
+          - type: custom:apexcharts-card
+            graph_span: 1d
+            span:
+              start: day
+            update_interval: 5min
+            stacked: true
+            grid_options:
+              columns: full
+              rows: auto
+            header:
+              show: false
+            apex_config:
+              chart:
+                height: 300px
+              grid:
+                show: true
+                strokeDashArray: 0
+                borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
+              legend:
+                show: true
+                position: top
+                horizontalAlign: left
+              markers:
+                size: 0
+                hover:
+                  size: 0
+              tooltip:
+                x:
+                  show: false
+                  format: "HH:mm"
+              xaxis:
+                axisTicks:
+                  show: false
+                labels:
+                  show: true
+                  style:
+                    colors: grey
+            yaxis:
+              - id: energie
+                decimals: 0
+              - id: procent
+                decimals: 0
+                min: 0
+                max: 100
+                opposite: true
+            series:
+              - entity: sensor.zendure_integratie_vermogen
+                name: Batterij
+                type: area
+                color: "#01a180"
+                opacity: 0.35
+                stroke_width: 2
+                yaxis_id: energie
+                float_precision: 0
+                extend_to: now
+                show:
+                  in_header: false
+                  in_legend: true
+                transform: "return -x;"
+                statistics:
+                  type: mean
+                  period: 5minute
+                  align: start
+              - entity: sensor.zendure_integratie_huisvraag
+                name: Huisvraag
+                type: area
+                color: "#c0c0c2"
+                opacity: 0.3
+                stroke_width: 0
+                yaxis_id: energie
+                float_precision: 0
+                extend_to: now
+                show:
+                  in_header: false
+                  in_legend: true
+                statistics:
+                  type: mean
+                  period: 5minute
+                  align: start
+              - entity: sensor.zendure_integratie_laadpercentage
+                name: Laadpercentage
+                type: line
+                color: "#ffb300"
+                opacity: 1
+                stroke_width: 2
+                yaxis_id: procent
+                float_precision: 0
+                extend_to: now
+                show:
+                  in_header: false
+                  in_legend: true
+                curve: smooth
+                statistics:
+                  type: max
+                  period: 5minute
+                  align: start
+  - title: Instellingen
+    path: instellingen
+    icon: mdi:cog
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Vermogen
+            icon: mdi:flash
+          - type: markdown
+            text_only: true
+            content: Gewoon geldt voor Nul op de meter en Handmatig. Snel heeft eigen grenzen. Duur 0 is onbeperkt.
+          - type: entities
+            entities:
+              - entity: number.zendure_integratie_max_laadvermogen
+                name: Gewoon laden
+              - entity: number.zendure_integratie_max_ontlaadvermogen
+                name: Gewoon ontladen
+              - entity: number.zendure_integratie_snel_laadvermogen
+                name: Snel laden
+              - entity: number.zendure_integratie_snel_ontlaadvermogen
+                name: Snel ontladen
+              - entity: number.zendure_integratie_handmatig_maximale_duur
+                name: Duur handmatig
+      - type: grid
+        cards:
+          - type: heading
+            heading: Laden op zonnestroom
+            icon: mdi:battery-arrow-down
+          - type: markdown
+            text_only: true
+            content: Start boven zoveel W teruglevering, stopt onder de stopgrens (0 = uit).
+          - type: entities
+            entities:
+              - entity: number.zendure_integratie_laden_starten_bij
+                name: Starten bij
+              - entity: number.zendure_integratie_laden_stoppen_onder
+                name: Stoppen onder
+              - entity: number.zendure_integratie_laden_stopvertraging
+                name: Stopvertraging
+              - entity: number.zendure_integratie_oplaadmarge
+                name: Marge
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ontladen naar het huis
+            icon: mdi:battery-arrow-up
+          - type: markdown
+            text_only: true
+            content: Start boven zoveel W verbruik, stopt onder de stopgrens (0 = uit).
+          - type: entities
+            entities:
+              - entity: number.zendure_integratie_ontladen_starten_bij
+                name: Starten bij
+              - entity: number.zendure_integratie_ontladen_stoppen_onder
+                name: Stoppen onder
+              - entity: number.zendure_integratie_ontladen_stopvertraging
+                name: Stopvertraging
+              - entity: number.zendure_integratie_ontlaadmarge
+                name: Marge
+      - type: grid
+        cards:
+          - type: heading
+            heading: Accu
+            icon: mdi:battery-heart-variant
+          - type: markdown
+            text_only: true
+            content: Deze waarden staan in de batterij zelf. Wijzigen kan alleen met Sturing aan.
+          - type: entities
+            entities:
+              - entity: number.zendure_integratie_minimaal_laadpercentage
+                name: Accu minimaal
+              - entity: number.zendure_integratie_maximaal_laadpercentage
+                name: Accu maximaal
+              - entity: number.zendure_integratie_omvormer_max_laden
+                name: Grens laden
+              - entity: number.zendure_integratie_omvormer_max_ontladen
+                name: Grens ontladen
+              - entity: select.zendure_integratie_noodstroom
+                name: Noodstroom
+              - entity: switch.zendure_integratie_pv_teruglevering
+                name: PV-teruglevering toestaan
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bijladen
+            icon: mdi:lifebuoy
+          - type: markdown
+            text_only: true
+            content: Laadt de accu bij van het net als hij te leeg raakt.
+          - type: entities
+            entities:
+              - entity: switch.zendure_integratie_bijladen
+                name: Bijladen
+              - entity: number.zendure_integratie_bijladen_onder
+                name: Bijladen onder
+              - entity: number.zendure_integratie_bijlaadvermogen
+                name: Vermogen
+      - type: grid
+        cards:
+          - type: heading
+            heading: Beveiliging
+            icon: mdi:shield-check
+          - type: markdown
+            text_only: true
+            content: Fasebewaking werkt alleen als je een fasestroom hebt gekozen.
+          - type: entities
+            entities:
+              - entity: number.zendure_integratie_max_fasestroom
+                name: Fasestroom
+              - entity: number.zendure_integratie_veilig_vermogen
+                name: Zonder meting
+              - entity: number.zendure_integratie_p1_wachttijd
+                name: Stoppen zonder P1 na
+      - type: grid
+        cards:
+          - type: heading
+            heading: Regeling
+            icon: mdi:tune
+          - type: entities
+            entities:
+              - entity: number.zendure_integratie_regelinterval
+                name: Regelinterval
+              - entity: number.zendure_integratie_wisselvertraging
+                name: Wisselvertraging
+              - entity: number.zendure_integratie_standby_vertraging
+                name: Stilstand tot Flash
+          - type: tile
+            entity: button.zendure_integratie_standaardwaarden
+            name: Standaardwaarden terugzetten
+            color: red
+            grid_options:
+              columns: 12
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.zendure_integratie_standaardwaarden
+              confirmation:
+                text: Alle regelinstellingen terug naar de standaardwaarden?
