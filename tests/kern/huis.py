@@ -1,6 +1,6 @@
 """Nagebootst huis met een batterij die commando's uitvoert."""
 
-from custom_components.zendure_integratie.kern.model import (
+from custom_components.accupilot.kern.model import (
     Besluit,
     Fase,
     Instellingen,
@@ -9,7 +9,7 @@ from custom_components.zendure_integratie.kern.model import (
     Opdracht,
     Rapport,
 )
-from custom_components.zendure_integratie.kern.regelaar import Regelaar
+from custom_components.accupilot.kern.regelaar import Regelaar
 from tests.rapporten import rapport_json
 
 

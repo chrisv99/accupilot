@@ -1,8 +1,8 @@
-# Zendure Integratie
+# Accupilot
 
-Home Assistant-integratie die een Zendure-thuisbatterij lokaal aanstuurt, zonder cloud.
+Home Assistant-integratie die een Zendure-thuisbatterij lokaal aanstuurt, zonder cloud. Accupilot is een eigen project en hoort niet bij Zendure.
 
-> **Versie 0.1 is een testversie.** De rekenregels zijn getest met een nagebootste batterij, nog niet met een echte. Begin met meelezen en volg de [handleiding](docs/handleiding.md).
+> **Versie 0.2 is een testversie.** De rekenregels zijn getest met een nagebootste batterij, nog niet met een echte. Begin met meelezen en volg de [handleiding](docs/handleiding.md).
 
 Gemaakt voor een SolarFlow 4000 MixAC+ met één omvormer en één accu. Andere modellen met de lokale Zendure-API werken misschien ook, maar dat is niet getest.
 
@@ -23,15 +23,15 @@ Gemaakt voor een SolarFlow 4000 MixAC+ met één omvormer en één accu. Andere 
 - **RAM en Flash.** Tijdens het regelen staat de batterij in RAM. Na een instelbare tijd stilstand gaat hij terug naar Flash, want in RAM verbruikt hij meer.
 - **Log.** Elke start, stop en ingreep staat met de reden in het logboek.
 
-Alle entiteiten beginnen met `zendure_integratie_`, bijvoorbeeld `sensor.zendure_integratie_laadpercentage`.
+Alle entiteiten beginnen met `accupilot_`, bijvoorbeeld `sensor.accupilot_laadpercentage`.
 
 ## Installeren
 
 Nodig: Home Assistant 2026.10 of nieuwer, een P1-meter met actueel vermogen en een batterij met de lokale API aan.
 
-1. Voeg `https://github.com/chrisv99/zendure-integratie` toe als eigen repository in de Marketplace (voorheen HACS), categorie *Integratie*, en installeer *Zendure Integratie*.
+1. Voeg `https://github.com/chrisv99/accupilot` toe als eigen repository in de Marketplace (voorheen HACS), categorie *Integratie*, en installeer *Accupilot*.
 2. Herstart Home Assistant.
-3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen** en kies *Zendure Integratie*.
+3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen** en kies *Accupilot*.
 
 De [handleiding](docs/handleiding.md) beschrijft alle stappen. Gebruik je nu het pakket van Gielz, lees dan ook [Overstappen van Gielz](docs/overstappen-van-gielz.md).
 
@@ -42,7 +42,7 @@ pip install -r requirements_test.txt
 pytest
 ```
 
-De rekenregels staan in `custom_components/zendure_integratie/kern` en gebruiken niets van Home Assistant. Daardoor zijn ze los te testen.
+De rekenregels staan in `custom_components/accupilot/kern` en gebruiken niets van Home Assistant. Daardoor zijn ze los te testen.
 
 ## Herkomst en licentie
 

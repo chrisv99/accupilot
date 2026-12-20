@@ -4,7 +4,7 @@ from itertools import permutations
 
 import pytest
 
-from custom_components.zendure_integratie.kern.model import Instellingen, Meting, Modus
+from custom_components.accupilot.kern.model import Instellingen, Meting, Modus
 
 from .huis import Huis
 

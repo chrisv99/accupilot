@@ -1,5 +1,7 @@
 # Handleiding
 
+Had je de Zendure Integratie 0.1 al? Lees dan eerst [Overstappen van 0.1](overstappen-van-0.1.md).
+
 Gebruik je nu het pakket van Gielz? Lees dan ook [Overstappen van Gielz](overstappen-van-gielz.md).
 
 1. [Voorbereiden](#1-voorbereiden)
@@ -31,16 +33,16 @@ Neem de P1-sensor die het vaakst ververst, het liefst elke seconde. De stroomsen
 
 ## 2. Installeren
 
-1. Open de Marketplace (vóór Home Assistant 2026.11 heette die HACS) en voeg `https://github.com/chrisv99/zendure-integratie` toe als eigen repository, categorie *Integratie*.
-2. Installeer *Zendure Integratie* en herstart Home Assistant.
-3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Zendure Integratie**.
+1. Open de Marketplace (vóór Home Assistant 2026.11 heette die HACS) en voeg `https://github.com/chrisv99/accupilot` toe als eigen repository, categorie *Integratie*.
+2. Installeer *Accupilot* en herstart Home Assistant.
+3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Accupilot**.
 4. Vul het IP-adres en de sensoren in. Had je al een ander pakket, vul dan bij *Beginstand geladen* en *Beginstand ontladen* de totalen daarvan in.
 
-Zonder Marketplace kan het ook: kopieer de map `custom_components/zendure_integratie` naar `/config/custom_components/` en herstart.
+Zonder Marketplace kan het ook: kopieer de map `custom_components/accupilot` naar `/config/custom_components/` en herstart.
 
 Na het installeren staat *Sturing* uit en de modus op Standby. Er gaat dus niets naar de batterij.
 
-IP-adres of sensoren later wijzigen: **Apparaten & diensten → Zendure Integratie → ⋮ → Opnieuw configureren**.
+IP-adres of sensoren later wijzigen: **Apparaten & diensten → Accupilot → ⋮ → Opnieuw configureren**.
 
 ## 3. Dashboard toevoegen
 
@@ -48,7 +50,7 @@ Nodig uit de Marketplace: **echarts-card** (4 of nieuwer) en **apexcharts-card**
 
 1. **Instellingen → Dashboards → Dashboard toevoegen → Nieuw dashboard vanaf nul**.
 2. Open het dashboard en kies het potlood, daarna **⋮ → Ruwe configuratie-editor**.
-3. Vervang alles door de inhoud van [`dashboard/zendure_integratie_dashboard.yaml`](../dashboard/zendure_integratie_dashboard.yaml) en sla op.
+3. Vervang alles door de inhoud van [`dashboard/accupilot_dashboard.yaml`](../dashboard/accupilot_dashboard.yaml) en sla op.
 
 Het tabblad *Overzicht* toont de batterij, de energie, de log en de grafieken. Op *Instellingen* pas je alles aan.
 
@@ -127,13 +129,13 @@ De **PV-poort** zelf is nog niet te schakelen. Het is nog niet bekend welk veld 
 
 | Actie | Wat het doet |
 |---|---|
-| `zendure_integratie.geef_opdracht` | Tijdelijk een andere modus, met een duur in minuten |
-| `zendure_integratie.stop_opdracht` | Meteen terug naar de gekozen modus |
-| `zendure_integratie.zet_tellers` | Tellerstanden instellen |
-| `zendure_integratie.regeldetails` | De laatste wijzigingen van het vermogen, met de reden (48 uur) |
+| `accupilot.geef_opdracht` | Tijdelijk een andere modus, met een duur in minuten |
+| `accupilot.stop_opdracht` | Meteen terug naar de gekozen modus |
+| `accupilot.zet_tellers` | Tellerstanden instellen |
+| `accupilot.regeldetails` | De laatste wijzigingen van het vermogen, met de reden (48 uur) |
 
 ```yaml
-action: zendure_integratie.geef_opdracht
+action: accupilot.geef_opdracht
 data:
   modus: Snel laden
   vermogen: 3600
@@ -156,4 +158,4 @@ Na de duur gaat de batterij vanzelf terug naar de gekozen modus, ook als de auto
 | Zet eerst 'Sturing' aan | Tijdens het meelezen verandert de integratie niets aan de batterij |
 | Vermogen lager dan ingesteld | Kijk bij *Berekend vermogen*; daar staat de reden, bijvoorbeeld de fase |
 
-Voor foutzoeken: **Apparaten & diensten → Zendure Integratie → ⋮ → Diagnose downloaden**. Serienummers en het IP-adres worden daarin weggelaten, de namen van je sensoren niet.
+Voor foutzoeken: **Apparaten & diensten → Accupilot → ⋮ → Diagnose downloaden**. Serienummers en het IP-adres worden daarin weggelaten, de namen van je sensoren niet.

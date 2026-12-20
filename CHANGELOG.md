@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.2.0 (20 december 2026)
+
+- Nieuwe naam: **Accupilot**. De integratie heette eerst Zendure Integratie; met een eigen naam is duidelijk dat ze niet van Zendure is.
+- Domein, acties en alle entiteiten beginnen nu met `accupilot`, bijvoorbeeld `sensor.accupilot_laadpercentage` en `accupilot.geef_opdracht`.
+- De repository heet nu `chrisv99/accupilot`. Het oude adres stuurt door.
+- Overstappen van 0.1: verwijder de oude integratie, installeer Accupilot en stel alles opnieuw in. Zie [overstappen van 0.1](docs/overstappen-van-0.1.md).
+
 ## 0.1.4 (20 december 2026)
 
 - Nieuw: schakelaar *Externe opdrachten*, standaard aan. Uit stopt een lopende opdracht en negeert nieuwe, tot je hem weer aanzet.

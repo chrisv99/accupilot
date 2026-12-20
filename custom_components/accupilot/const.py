@@ -2,8 +2,8 @@
 
 from homeassistant.const import Platform
 
-DOMAIN = "zendure_integratie"
-NAAM = "Zendure Integratie"
+DOMAIN = "accupilot"
+NAAM = "Accupilot"
 
 CONF_IP = "ip_adres"
 CONF_P1 = "p1_sensor"

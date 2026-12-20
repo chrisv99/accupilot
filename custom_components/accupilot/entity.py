@@ -11,7 +11,7 @@ from .coordinator import ZendureCoordinator
 
 
 class ZendureEntity(CoordinatorEntity[ZendureCoordinator]):
-    """Entiteit met een vaste naam: <soort>.zendure_integratie_<sleutel>."""
+    """Entiteit met een vaste naam: <soort>.accupilot_<sleutel>."""
 
     _attr_has_entity_name = True
 

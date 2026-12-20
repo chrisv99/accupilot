@@ -3,7 +3,7 @@
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
 
-from custom_components.zendure_integratie.const import DOMAIN
+from custom_components.accupilot.const import DOMAIN
 
 from .conftest import DATA
 

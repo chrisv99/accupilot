@@ -14,9 +14,8 @@ from pytest_homeassistant_custom_component.common import (
 )
 import voluptuous as vol
 
-from custom_components.zendure_integratie import VERVALLEN
-from custom_components.zendure_integratie.const import DOMAIN
-from custom_components.zendure_integratie.diagnostics import (
+from custom_components.accupilot.const import DOMAIN
+from custom_components.accupilot.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 
@@ -32,14 +31,14 @@ async def tik(hass, freezer, seconden=5, p1=None):
     await hass.async_block_till_done()
 
 
-async def test_alle_namen_beginnen_met_zendure_integratie(hass, entry):
+async def test_alle_namen_beginnen_met_accupilot(hass, entry):
     entiteiten = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     assert len(entiteiten) > 70
     for e in entiteiten:
-        assert e.entity_id.split(".")[1].startswith("zendure_integratie_")
+        assert e.entity_id.split(".")[1].startswith("accupilot_")
     for s in hass.states.async_all():
         if DOMAIN in s.entity_id:
-            assert s.attributes["friendly_name"].startswith("Zendure Integratie ")
+            assert s.attributes["friendly_name"].startswith("Accupilot ")
 
 
 async def test_begint_met_meelezen(hass, entry, batterij, staat, doe, freezer):
@@ -413,20 +412,6 @@ async def test_instelling_gaat_vanzelf_mee_bij_stilstand(hass, batterij, doe, fr
     await doe("select.select_option", "modus", option="Standby")
     await tik(hass, freezer, 15 * 60)
     assert batterij.geschreven[-1] == RUST | {"socSet": 900}
-
-
-async def test_vervallen_entiteiten_worden_opgeruimd(hass, entry):
-    register = er.async_get(hass)
-    for platform, sleutel in VERVALLEN:
-        register.async_get_or_create(
-            platform, DOMAIN, f"{DOMAIN}_{sleutel}", config_entry=entry
-        )
-    await hass.config_entries.async_reload(entry.entry_id)
-    await hass.async_block_till_done()
-    over = er.async_entries_for_config_entry(register, entry.entry_id)
-    namen = {e.unique_id for e in over}
-    assert not namen & {f"{DOMAIN}_{sleutel}" for _, sleutel in VERVALLEN}
-    assert f"{DOMAIN}_vermogen_import_dc" in namen
 
 
 async def test_reden_begint_met_een_hoofdletter(staat, doe):

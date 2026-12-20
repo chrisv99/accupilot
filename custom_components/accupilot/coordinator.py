@@ -341,9 +341,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
     def _logboek(self, tekst: str) -> str:
         if not self.sturing:
             tekst = f"(meelezen) {tekst}"
-        async_log_entry(
-            self.hass, NAAM, tekst, DOMAIN, "select.zendure_integratie_modus"
-        )
+        async_log_entry(self.hass, NAAM, tekst, DOMAIN, "select.accupilot_modus")
         return tekst
 
     # ── Bediening ──────────────────────────────────────────────────────────

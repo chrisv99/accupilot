@@ -10,7 +10,7 @@ Vul bij het installeren als beginstand de standen in van `sensor.zendure_2400_ac
 
 Nieuwe installaties beginnen voorzichtig, met 2400 W. Neem je eigen waarden over:
 
-| Gielz | Zendure Integratie (dashboard) |
+| Gielz | Accupilot (dashboard) |
 |---|---|
 | Max. oplaadvermogen | Gewoon laden **en** Snel laden |
 | Max. ontlaadvermogen | Gewoon ontladen **en** Snel ontladen |
@@ -43,10 +43,10 @@ Kies een moment waarop je erbij bent.
 1. Gebruik je de batterijstrategie, zet die dan eerst uit. Versie 0.x stuurt Gielz aan en werkt niet met deze integratie.
 2. Zet de automatisering *Zendure zenSDK (Gielz)* uit. Staan er nog andere automatiseringen die de batterij sturen, bijvoorbeeld een die ontladen stopt op het minimum, zet die ook uit.
 3. Zet de modus in de integratie op **Standby**.
-4. Zet de tellers gelijk: **Ontwikkelhulpmiddelen (Tools) → Acties → Zendure Integratie: Tellerstanden instellen**, met de actuele standen van Gielz.
+4. Zet de tellers gelijk: **Ontwikkelhulpmiddelen (Tools) → Acties → Accupilot: Tellerstanden instellen**, met de actuele standen van Gielz.
 5. Zet **Sturing** aan.
 6. Doe de [tests](handleiding.md#6-testen-op-de-batterij) en kies daarna je modus.
-7. Vervang in het energiedashboard de twee tellers van Gielz door `sensor.zendure_integratie_energie_import` en `…_energie_export`. Doe dit pas na stap 4, anders telt het gelijkzetten als verbruik.
+7. Vervang in het energiedashboard de twee tellers van Gielz door `sensor.accupilot_energie_import` en `…_energie_export`. Doe dit pas na stap 4, anders telt het gelijkzetten als verbruik.
 
 Laat het YAML-bestand van Gielz staan zolang je wilt kunnen terugvallen. De sensoren van Gielz blijven dan gewoon meelopen. De oude geschiedenis blijft onder de oude namen staan.
 

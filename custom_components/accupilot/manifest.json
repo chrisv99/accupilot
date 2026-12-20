@@ -1,0 +1,14 @@
+{
+  "domain": "accupilot",
+  "name": "Accupilot",
+  "after_dependencies": ["logbook"],
+  "codeowners": ["@chrisv99"],
+  "config_flow": true,
+  "documentation": "https://github.com/chrisv99/accupilot",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/chrisv99/accupilot/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}

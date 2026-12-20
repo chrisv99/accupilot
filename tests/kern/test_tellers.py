@@ -2,8 +2,8 @@
 
 import pytest
 
-from custom_components.zendure_integratie.kern.model import Rapport
-from custom_components.zendure_integratie.kern.tellers import Tellers
+from custom_components.accupilot.kern.model import Rapport
+from custom_components.accupilot.kern.tellers import Tellers
 from tests.rapporten import rapport_json
 
 NU = 1_000_000.0

@@ -3,7 +3,7 @@
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import pytest
 
-from custom_components.zendure_integratie.api import VerbindingFout, ZendureApi
+from custom_components.accupilot.api import VerbindingFout, ZendureApi
 from tests.rapporten import rapport_json
 
 LEES = "http://192.0.2.10/properties/report"

@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.zendure_integratie.kern.model import Rapport, RapportFout
+from custom_components.accupilot.kern.model import Rapport, RapportFout
 from tests.rapporten import rapport_json
 
 

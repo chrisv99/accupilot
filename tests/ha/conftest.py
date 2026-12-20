@@ -6,10 +6,10 @@ from homeassistant.core import HomeAssistant
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.zendure_integratie import coordinator
-from custom_components.zendure_integratie.api import VerbindingFout, ZendureApi
-from custom_components.zendure_integratie.const import DOMAIN, NAAM
-from custom_components.zendure_integratie.kern.model import Rapport
+from custom_components.accupilot import coordinator
+from custom_components.accupilot.api import VerbindingFout, ZendureApi
+from custom_components.accupilot.const import DOMAIN, NAAM
+from custom_components.accupilot.kern.model import Rapport
 from tests.rapporten import rapport_json
 
 DATA = {

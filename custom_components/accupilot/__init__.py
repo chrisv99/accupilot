@@ -1,4 +1,4 @@
-"""Zendure Integratie: lokale aansturing van een Zendure-thuisbatterij."""
+"""Accupilot: lokale aansturing van een Zendure-thuisbatterij, los van Zendure."""
 
 from __future__ import annotations
 
@@ -16,7 +16,6 @@ from homeassistant.core import (
 )
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 import voluptuous as vol
 
@@ -25,14 +24,6 @@ from .coordinator import ZendureConfigEntry, ZendureCoordinator
 from .kern.model import Modus, Opdracht
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-
-# Entiteiten uit een eerdere versie die niet meer bestaan.
-VERVALLEN = (
-    ("binary_sensor", "nul_import"),
-    ("sensor", "nul_import_vandaag"),
-    ("sensor", "vermogen_import"),
-    ("sensor", "vermogen_export"),
-)
 
 KWH = vol.All(vol.Coerce(float), vol.Range(min=0))
 OPDRACHT = vol.Schema(
@@ -54,7 +45,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         for entry in hass.config_entries.async_entries(DOMAIN):
             if entry.state is ConfigEntryState.LOADED:
                 return entry.runtime_data
-        raise ServiceValidationError("Zendure Integratie is niet geladen")
+        raise ServiceValidationError("Accupilot is niet geladen")
 
     async def geef_opdracht(call: ServiceCall) -> None:
         modus = Modus(call.data["modus"])
@@ -114,10 +105,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ZendureConfigEntry) -> bool:
     """Start de integratie."""
-    register = er.async_get(hass)
-    for platform, sleutel in VERVALLEN:
-        if oud := register.async_get_entity_id(platform, DOMAIN, f"{DOMAIN}_{sleutel}"):
-            register.async_remove(oud)
     coordinator = ZendureCoordinator(hass, entry)
     await coordinator.async_laden()
     await coordinator.async_config_entry_first_refresh()

@@ -1,8 +1,8 @@
-# Dashboard bij de Zendure Integratie
+# Dashboard bij Accupilot
 # Instellingen > Dashboards > Dashboard toevoegen > Nieuw dashboard vanaf nul.
 # Open het, kies potlood > ⋮ > Ruwe configuratie-editor en plak dit bestand.
 # Nodig: echarts-card (4 of nieuwer) en apexcharts-card.
-title: Zendure Integratie
+title: Accupilot
 views:
   - title: Overzicht
     path: overzicht
@@ -17,10 +17,10 @@ views:
             icon: mdi:home-battery
             badges:
               - type: entity
-                entity: sensor.zendure_integratie_laadpercentage
+                entity: sensor.accupilot_laadpercentage
                 color: "#01a180"
               - type: entity
-                entity: sensor.zendure_integratie_toestand
+                entity: sensor.accupilot_toestand
                 color: "#01a180"
           - type: markdown
             content: >-
@@ -28,15 +28,15 @@ views:
               zien wat ze zou doen.
             visibility:
               - condition: state
-                entity: switch.zendure_integratie_sturing
+                entity: switch.accupilot_sturing
                 state: "off"
           - type: markdown
             content: >-
-              **Let op:** {{ state_attr('binary_sensor.zendure_integratie_probleem', 'problemen') |
+              **Let op:** {{ state_attr('binary_sensor.accupilot_probleem', 'problemen') |
               default([], true) | join(', ') }}
             visibility:
               - condition: state
-                entity: binary_sensor.zendure_integratie_probleem
+                entity: binary_sensor.accupilot_probleem
                 state: "on"
           - type: markdown
             content: >-
@@ -44,10 +44,10 @@ views:
               je ze weer toestaat.
             visibility:
               - condition: state
-                entity: switch.zendure_integratie_externe_opdrachten
+                entity: switch.accupilot_externe_opdrachten
                 state: "off"
           - type: tile
-            entity: switch.zendure_integratie_sturing
+            entity: switch.accupilot_sturing
             name: Sturing
             icon: mdi:steering
             color: green
@@ -62,7 +62,7 @@ views:
               confirmation:
                 text: Sturing aan- of uitzetten? Zet andere aansturing van de batterij uit voordat je de sturing aanzet.
           - type: tile
-            entity: sensor.zendure_integratie_laadpercentage
+            entity: sensor.accupilot_laadpercentage
             name: Accu
             icon: mdi:battery-medium
             color: green
@@ -72,7 +72,7 @@ views:
               - type: trend-graph
                 hours_to_show: 24
           - type: tile
-            entity: sensor.zendure_integratie_vermogen
+            entity: sensor.accupilot_vermogen
             name: Vermogen
             icon: mdi:battery-charging
             color: teal
@@ -82,7 +82,7 @@ views:
               - type: trend-graph
                 hours_to_show: 4
           - type: tile
-            entity: sensor.zendure_integratie_berekend_vermogen
+            entity: sensor.accupilot_berekend_vermogen
             name: Berekend vermogen
             icon: mdi:calculator
             color: teal
@@ -92,7 +92,7 @@ views:
               - state
               - reden
           - type: tile
-            entity: select.zendure_integratie_modus
+            entity: select.accupilot_modus
             name: Modus kiezen
             icon: mdi:tune-variant
             color: green
@@ -101,7 +101,7 @@ views:
             features:
               - type: select-options
           - type: tile
-            entity: number.zendure_integratie_handmatig_vermogen
+            entity: number.accupilot_handmatig_vermogen
             name: Handmatig vermogen
             icon: mdi:hand-back-right
             color: green
@@ -112,10 +112,10 @@ views:
                 style: slider
             visibility:
               - condition: state
-                entity: select.zendure_integratie_modus
+                entity: select.accupilot_modus
                 state: Handmatig
           - type: tile
-            entity: switch.zendure_integratie_externe_opdrachten
+            entity: switch.accupilot_externe_opdrachten
             name: Externe opdrachten
             icon: mdi:clipboard-check-outline
             color: green
@@ -126,7 +126,7 @@ views:
             icon_tap_action:
               action: toggle
           - type: tile
-            entity: sensor.zendure_integratie_opdracht
+            entity: sensor.accupilot_opdracht
             name: Opdracht
             icon: mdi:clipboard-text-clock
             color: blue
@@ -135,26 +135,22 @@ views:
             state_content:
               - state
               - reden
-            visibility:
-              - condition: state
-                entity: sensor.zendure_integratie_opdracht
-                state_not: Geen
           - type: tile
-            entity: sensor.zendure_integratie_beschikbare_energie
+            entity: sensor.accupilot_beschikbare_energie
             name: Beschikbaar
             icon: mdi:lightning-bolt
             color: green
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_benodigde_energie
+            entity: sensor.accupilot_benodigde_energie
             name: Tot vol
             icon: mdi:lightning-bolt-outline
             color: green
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_resterend_ontladen
+            entity: sensor.accupilot_resterend_ontladen
             name: Nog ontladen
             icon: mdi:timer-sand
             color: orange
@@ -162,10 +158,10 @@ views:
               columns: 6
             visibility:
               - condition: state
-                entity: sensor.zendure_integratie_toestand
+                entity: sensor.accupilot_toestand
                 state: Ontladen
           - type: tile
-            entity: sensor.zendure_integratie_resterend_laden
+            entity: sensor.accupilot_resterend_laden
             name: Nog laden
             icon: mdi:timer-sand
             color: green
@@ -173,10 +169,10 @@ views:
               columns: 6
             visibility:
               - condition: state
-                entity: sensor.zendure_integratie_toestand
+                entity: sensor.accupilot_toestand
                 state: Opladen
           - type: tile
-            entity: sensor.zendure_integratie_soc_limiet
+            entity: sensor.accupilot_soc_limiet
             name: SOC-limiet
             icon: mdi:battery-lock
             color: grey
@@ -184,10 +180,10 @@ views:
               columns: 6
             visibility:
               - condition: state
-                entity: sensor.zendure_integratie_toestand
+                entity: sensor.accupilot_toestand
                 state: Standby
           - type: tile
-            entity: sensor.zendure_integratie_meldingen
+            entity: sensor.accupilot_meldingen
             name: Meldingen
             icon: mdi:alert-circle-outline
             color: red
@@ -261,7 +257,7 @@ views:
                     lineStyle:
                       color: rgba(128,128,128,0.2)
             series:
-              - entity: sensor.zendure_integratie_laadpercentage
+              - entity: sensor.accupilot_laadpercentage
                 name: Laadpercentage
                 type: line
                 yaxis_id: p
@@ -297,7 +293,7 @@ views:
             heading: Energie & rendement
             icon: mdi:transmission-tower
           - type: tile
-            entity: sensor.zendure_integratie_p1_vermogen
+            entity: sensor.accupilot_p1_vermogen
             name: P1-vermogen
             icon: mdi:home-lightning-bolt
             color: red
@@ -307,49 +303,49 @@ views:
               - type: trend-graph
                 hours_to_show: 4
           - type: tile
-            entity: sensor.zendure_integratie_energie_import
+            entity: sensor.accupilot_energie_import
             name: Totaal in
             icon: mdi:battery-arrow-down
             color: teal
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_energie_export
+            entity: sensor.accupilot_energie_export
             name: Totaal uit
             icon: mdi:battery-arrow-up
             color: orange
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_geladen_vandaag
+            entity: sensor.accupilot_geladen_vandaag
             name: Vandaag in
             icon: mdi:battery-arrow-down
             color: teal
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_ontladen_vandaag
+            entity: sensor.accupilot_ontladen_vandaag
             name: Vandaag uit
             icon: mdi:battery-arrow-up
             color: orange
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_rendement_laden
+            entity: sensor.accupilot_rendement_laden
             name: Laden (24u)
             icon: mdi:speedometer
             color: teal
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_rendement_ontladen
+            entity: sensor.accupilot_rendement_ontladen
             name: Ontladen (24u)
             icon: mdi:speedometer
             color: orange
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_rte
+            entity: sensor.accupilot_rte
             name: Heen en terug
             icon: mdi:percent
             color: green
@@ -360,7 +356,7 @@ views:
             icon: mdi:cog-outline
             heading_style: subtitle
           - type: tile
-            entity: sensor.zendure_integratie_omvormer_temperatuur
+            entity: sensor.accupilot_omvormer_temperatuur
             name: Omvormer
             icon: mdi:thermometer
             color: deep-orange
@@ -370,7 +366,7 @@ views:
               - type: trend-graph
                 hours_to_show: 24
           - type: tile
-            entity: sensor.zendure_integratie_batterij_temperatuur
+            entity: sensor.accupilot_batterij_temperatuur
             name: Batterij
             icon: mdi:thermometer
             color: deep-orange
@@ -380,42 +376,42 @@ views:
               - type: trend-graph
                 hours_to_show: 24
           - type: tile
-            entity: sensor.zendure_integratie_relais_vandaag
+            entity: sensor.accupilot_relais_vandaag
             name: Relais vandaag
             icon: mdi:swap-vertical-bold
             color: grey
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_celbalans
+            entity: sensor.accupilot_celbalans
             name: Celbalans
             icon: mdi:scale-balance
             color: grey
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_opslagmodus
+            entity: sensor.accupilot_opslagmodus
             name: Opslagmodus
             icon: mdi:floppy
             color: grey
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_flash_schrijfacties
+            entity: sensor.accupilot_flash_schrijfacties
             name: Naar Flash
             icon: mdi:floppy
             color: grey
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_laatste_kalibratie_dagen
+            entity: sensor.accupilot_laatste_kalibratie_dagen
             name: Sinds kalibratie
             icon: mdi:battery-sync
             color: grey
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.zendure_integratie_signaalsterkte
+            entity: sensor.accupilot_signaalsterkte
             name: Wifi
             icon: mdi:wifi
             color: grey
@@ -427,7 +423,7 @@ views:
             heading: Wat is er gebeurd
             icon: mdi:history
           - type: tile
-            entity: sensor.zendure_integratie_laatste_actie
+            entity: sensor.accupilot_laatste_actie
             name: Laatste actie
             icon: mdi:history
             color: blue
@@ -436,7 +432,7 @@ views:
             vertical: false
           - type: logbook
             target:
-              entity_id: select.zendure_integratie_modus
+              entity_id: select.accupilot_modus
             hours_to_show: 24
             grid_options:
               columns: 12
@@ -491,7 +487,7 @@ views:
               - id: energie
                 decimals: 0
             series:
-              - entity: sensor.zendure_integratie_vermogen
+              - entity: sensor.accupilot_vermogen
                 name: Batterij
                 type: area
                 color: "#01a180"
@@ -507,7 +503,7 @@ views:
                 group_by:
                   func: avg
                   duration: 5sec
-              - entity: sensor.zendure_integratie_huisvraag
+              - entity: sensor.accupilot_huisvraag
                 name: Huisvraag
                 type: area
                 color: "#c0c0c2"
@@ -572,7 +568,7 @@ views:
                 max: 100
                 opposite: true
             series:
-              - entity: sensor.zendure_integratie_vermogen
+              - entity: sensor.accupilot_vermogen
                 name: Batterij
                 type: area
                 color: "#01a180"
@@ -589,7 +585,7 @@ views:
                   type: mean
                   period: 5minute
                   align: start
-              - entity: sensor.zendure_integratie_huisvraag
+              - entity: sensor.accupilot_huisvraag
                 name: Huisvraag
                 type: area
                 color: "#c0c0c2"
@@ -605,7 +601,7 @@ views:
                   type: mean
                   period: 5minute
                   align: start
-              - entity: sensor.zendure_integratie_laadpercentage
+              - entity: sensor.accupilot_laadpercentage
                 name: Laadpercentage
                 type: line
                 color: "#ffb300"
@@ -638,15 +634,15 @@ views:
             content: Gewoon geldt voor Nul op de meter en Handmatig. Snel heeft eigen grenzen. Duur 0 is onbeperkt.
           - type: entities
             entities:
-              - entity: number.zendure_integratie_max_laadvermogen
+              - entity: number.accupilot_max_laadvermogen
                 name: Gewoon laden
-              - entity: number.zendure_integratie_max_ontlaadvermogen
+              - entity: number.accupilot_max_ontlaadvermogen
                 name: Gewoon ontladen
-              - entity: number.zendure_integratie_snel_laadvermogen
+              - entity: number.accupilot_snel_laadvermogen
                 name: Snel laden
-              - entity: number.zendure_integratie_snel_ontlaadvermogen
+              - entity: number.accupilot_snel_ontlaadvermogen
                 name: Snel ontladen
-              - entity: number.zendure_integratie_handmatig_maximale_duur
+              - entity: number.accupilot_handmatig_maximale_duur
                 name: Duur handmatig
       - type: grid
         cards:
@@ -658,13 +654,13 @@ views:
             content: Start boven zoveel W teruglevering, stopt onder de stopgrens (0 = uit).
           - type: entities
             entities:
-              - entity: number.zendure_integratie_laden_starten_bij
+              - entity: number.accupilot_laden_starten_bij
                 name: Starten bij
-              - entity: number.zendure_integratie_laden_stoppen_onder
+              - entity: number.accupilot_laden_stoppen_onder
                 name: Stoppen onder
-              - entity: number.zendure_integratie_laden_stopvertraging
+              - entity: number.accupilot_laden_stopvertraging
                 name: Stopvertraging
-              - entity: number.zendure_integratie_oplaadmarge
+              - entity: number.accupilot_oplaadmarge
                 name: Marge
       - type: grid
         cards:
@@ -676,13 +672,13 @@ views:
             content: Start boven zoveel W verbruik, stopt onder de stopgrens (0 = uit).
           - type: entities
             entities:
-              - entity: number.zendure_integratie_ontladen_starten_bij
+              - entity: number.accupilot_ontladen_starten_bij
                 name: Starten bij
-              - entity: number.zendure_integratie_ontladen_stoppen_onder
+              - entity: number.accupilot_ontladen_stoppen_onder
                 name: Stoppen onder
-              - entity: number.zendure_integratie_ontladen_stopvertraging
+              - entity: number.accupilot_ontladen_stopvertraging
                 name: Stopvertraging
-              - entity: number.zendure_integratie_ontlaadmarge
+              - entity: number.accupilot_ontlaadmarge
                 name: Marge
       - type: grid
         cards:
@@ -694,17 +690,17 @@ views:
             content: Deze waarden staan in de batterij zelf. Wijzigen kan alleen met Sturing aan.
           - type: entities
             entities:
-              - entity: number.zendure_integratie_minimaal_laadpercentage
+              - entity: number.accupilot_minimaal_laadpercentage
                 name: Accu minimaal
-              - entity: number.zendure_integratie_maximaal_laadpercentage
+              - entity: number.accupilot_maximaal_laadpercentage
                 name: Accu maximaal
-              - entity: number.zendure_integratie_omvormer_max_laden
+              - entity: number.accupilot_omvormer_max_laden
                 name: Grens laden
-              - entity: number.zendure_integratie_omvormer_max_ontladen
+              - entity: number.accupilot_omvormer_max_ontladen
                 name: Grens ontladen
-              - entity: select.zendure_integratie_noodstroom
+              - entity: select.accupilot_noodstroom
                 name: Noodstroom
-              - entity: switch.zendure_integratie_pv_teruglevering
+              - entity: switch.accupilot_pv_teruglevering
                 name: PV-teruglevering toestaan
       - type: grid
         cards:
@@ -716,11 +712,11 @@ views:
             content: Laadt de accu bij van het net als hij te leeg raakt.
           - type: entities
             entities:
-              - entity: switch.zendure_integratie_bijladen
+              - entity: switch.accupilot_bijladen
                 name: Bijladen
-              - entity: number.zendure_integratie_bijladen_onder
+              - entity: number.accupilot_bijladen_onder
                 name: Bijladen onder
-              - entity: number.zendure_integratie_bijlaadvermogen
+              - entity: number.accupilot_bijlaadvermogen
                 name: Vermogen
       - type: grid
         cards:
@@ -732,11 +728,11 @@ views:
             content: Fasebewaking werkt alleen als je een fasestroom hebt gekozen.
           - type: entities
             entities:
-              - entity: number.zendure_integratie_max_fasestroom
+              - entity: number.accupilot_max_fasestroom
                 name: Fasestroom
-              - entity: number.zendure_integratie_veilig_vermogen
+              - entity: number.accupilot_veilig_vermogen
                 name: Zonder meting
-              - entity: number.zendure_integratie_p1_wachttijd
+              - entity: number.accupilot_p1_wachttijd
                 name: Stoppen zonder P1 na
       - type: grid
         cards:
@@ -745,16 +741,16 @@ views:
             icon: mdi:tune
           - type: entities
             entities:
-              - entity: number.zendure_integratie_regelinterval
+              - entity: number.accupilot_regelinterval
                 name: Regelinterval
-              - entity: switch.zendure_integratie_uitgebreide_log
+              - entity: switch.accupilot_uitgebreide_log
                 name: Uitgebreide log
-              - entity: number.zendure_integratie_wisselvertraging
+              - entity: number.accupilot_wisselvertraging
                 name: Wisselvertraging
-              - entity: number.zendure_integratie_standby_vertraging
+              - entity: number.accupilot_standby_vertraging
                 name: Stilstand tot Flash
           - type: tile
-            entity: button.zendure_integratie_standaardwaarden
+            entity: button.accupilot_standaardwaarden
             name: Standaardwaarden terugzetten
             color: red
             grid_options:
@@ -763,6 +759,6 @@ views:
               action: perform-action
               perform_action: button.press
               target:
-                entity_id: button.zendure_integratie_standaardwaarden
+                entity_id: button.accupilot_standaardwaarden
               confirmation:
                 text: Alle regelinstellingen terug naar de standaardwaarden?
