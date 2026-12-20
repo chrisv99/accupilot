@@ -19,6 +19,12 @@ BIJLADEN = SwitchEntityDescription(
     icon="mdi:lifebuoy",
     entity_category=EntityCategory.CONFIG,
 )
+UITGEBREIDE_LOG = SwitchEntityDescription(
+    key="uitgebreide_log",
+    name="Uitgebreide log",
+    icon="mdi:text-box-multiple-outline",
+    entity_category=EntityCategory.CONFIG,
+)
 TERUGLEVERING = SwitchEntityDescription(
     key="pv_teruglevering",
     name="PV-teruglevering toestaan",
@@ -37,6 +43,7 @@ async def async_setup_entry(
     lijst: list[SwitchEntity] = [
         Sturing(c, "switch", STURING),
         Bijladen(c, "switch", BIJLADEN),
+        UitgebreideLog(c, "switch", UITGEBREIDE_LOG),
     ]
     if c.data.rapport.teruglevering is not None:
         lijst.append(Teruglevering(c, "switch", TERUGLEVERING))
@@ -69,6 +76,20 @@ class Bijladen(ZendureEntity, SwitchEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self.coordinator.async_zet_bijladen(False)
+
+
+class UitgebreideLog(ZendureEntity, SwitchEntity):
+    """Ook elke bijstelling van het vermogen in de log."""
+
+    @property
+    def is_on(self) -> bool:
+        return self.coordinator.uitgebreide_log
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self.coordinator.async_zet_uitgebreide_log(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self.coordinator.async_zet_uitgebreide_log(False)
 
 
 class Teruglevering(ZendureEntity, SwitchEntity):

@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.1.2 (20 december 2026)
+
+- Nieuw: schakelaar *Uitgebreide log*, standaard aan. Elke bijstelling van het vermogen staat dan in de log.
+- Een gemiste uitlezing of een gemist commando wordt stil opgevangen. Pas na drie keer achter elkaar volgt een melding. De sensoren houden tot dan hun laatste waarde.
+- Stoppen en instellingen van de batterij wijzigen wordt tot drie keer geprobeerd.
+
 ## 0.1.1 (20 december 2026)
 
 - Teksten in de integratie, het dashboard en de handleiding zijn algemener gemaakt.

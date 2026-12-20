@@ -497,6 +497,11 @@ class Regelaar:
         self._commando_tijd = nu
         self._vermogen_bij_commando = r.vermogen
 
+    @property
+    def op_stand(self) -> bool:
+        """Staat de batterij zoals bedoeld, zonder dat er iets verstuurd moet?"""
+        return self._verwacht is not None
+
     def commando_mislukt(self) -> None:
         """Het commando is niet aangekomen; de volgende stap probeert opnieuw."""
         self._verwacht = None

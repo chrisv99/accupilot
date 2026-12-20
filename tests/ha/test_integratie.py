@@ -98,6 +98,7 @@ async def test_herstart_behoudt_alles_behalve_handmatig(
     await doe("switch.turn_on", "sturing")
     await doe("number.set_value", "oplaadmarge", value=40)
     await doe("switch.turn_on", "bijladen")
+    await doe("switch.turn_off", "uitgebreide_log")
     await doe("select.select_option", "modus", option="Handmatig")
     await doe("number.set_value", "handmatig_vermogen", value=500)
     assert batterij.velden["inputLimit"] == 500
@@ -105,6 +106,7 @@ async def test_herstart_behoudt_alles_behalve_handmatig(
     await hass.async_block_till_done()
     assert staat("switch.sturing") == "on"
     assert staat("switch.bijladen") == "on"
+    assert staat("switch.uitgebreide_log") == "off"
     assert staat("select.modus") == "Handmatig"
     assert float(staat("number.oplaadmarge")) == 40
     assert float(staat("number.handmatig_vermogen")) == 0
@@ -223,28 +225,125 @@ async def test_tellers(staat, doe):
     assert float(staat("sensor.energie_export")) == 227.61
 
 
-async def test_onbereikbaar_en_terug(hass, entry, batterij, staat, freezer):
+@pytest.fixture
+def log(hass):
+    """De teksten die in het logboek komen."""
+    gebeurtenissen = async_capture_events(hass, EVENT_LOGBOOK_ENTRY)
+    return lambda: [e.data["message"] for e in gebeurtenissen]
+
+
+async def test_gemiste_uitlezing_valt_niet_op(hass, batterij, staat, freezer, log):
+    for _ in range(3):  # twee missers, dan weer goed: de telling begint opnieuw
+        batterij.bereikbaar = False
+        await tik(hass, freezer)
+        await tik(hass, freezer)
+        assert staat("sensor.laadpercentage") == "50"
+        assert staat("binary_sensor.probleem") == "off"
+        batterij.bereikbaar = True
+        await tik(hass, freezer)
+    assert log() == []
+
+
+async def test_onbereikbaar_en_terug(hass, batterij, staat, freezer, log):
     batterij.bereikbaar = False
-    await tik(hass, freezer)
+    for _ in range(5):
+        await tik(hass, freezer)
     assert staat("sensor.laadpercentage") == "unavailable"
     assert staat("binary_sensor.probleem") == "on"
     batterij.bereikbaar = True
     await tik(hass, freezer)
     assert staat("sensor.laadpercentage") == "50"
     assert staat("binary_sensor.probleem") == "off"
+    assert len(log()) == 2
+    assert "3 keer achter elkaar onbereikbaar" in log()[0]
+    assert "weer bereikbaar" in log()[1]
 
 
-async def test_mislukt_commando_wordt_opnieuw_gestuurd(
+async def test_gemist_commando_gaat_stil_opnieuw(
+    hass, batterij, staat, doe, freezer, log
+):
+    await doe("switch.turn_on", "sturing")
+    batterij.missers = 2
+    await doe("select.select_option", "modus", option="Snel laden")
+    assert staat("binary_sensor.probleem") == "off"
+    await tik(hass, freezer)
+    assert staat("binary_sensor.probleem") == "off"
+    await tik(hass, freezer)
+    assert batterij.velden["inputLimit"] == 2400
+    assert not any("aangekomen" in t or "komen" in t for t in log())
+
+
+async def test_drie_gemiste_commandos_geven_een_melding(
+    hass, batterij, staat, doe, freezer, log
+):
+    await doe("switch.turn_on", "sturing")
+    batterij.schrijfbaar = False
+    await doe("select.select_option", "modus", option="Snel laden")
+    for _ in range(4):
+        await tik(hass, freezer)
+    assert staat("binary_sensor.probleem") == "on"
+    assert sum("niet aangekomen" in t for t in log()) == 1
+    batterij.schrijfbaar = True
+    await tik(hass, freezer)
+    assert batterij.velden["inputLimit"] == 2400
+    assert staat("binary_sensor.probleem") == "off"
+    assert "komen weer aan" in log()[-1]
+
+
+async def test_melding_vervalt_als_er_niets_meer_te_sturen_is(
     hass, batterij, staat, doe, freezer
 ):
     await doe("switch.turn_on", "sturing")
     batterij.schrijfbaar = False
     await doe("select.select_option", "modus", option="Snel laden")
+    for _ in range(3):
+        await tik(hass, freezer)
     assert staat("binary_sensor.probleem") == "on"
-    batterij.schrijfbaar = True
-    await tik(hass, freezer)
-    assert batterij.velden["inputLimit"] == 2400
+    await doe("select.select_option", "modus", option="Standby")
     assert staat("binary_sensor.probleem") == "off"
+
+
+async def test_uitzetten_en_instellen_houden_vol(batterij, staat, doe):
+    await doe("switch.turn_on", "sturing")
+    batterij.missers = 2
+    await doe("number.set_value", "minimaal_laadpercentage", value=20)
+    assert batterij.velden["minSoc"] == 200
+    batterij.missers = 2
+    await doe("switch.turn_off", "sturing")
+    assert batterij.geschreven[-1] == RUST
+    assert staat("switch.sturing") == "off"
+
+
+@pytest.mark.parametrize("sturing", [True, False])
+async def test_uitgebreide_log(hass, batterij, staat, doe, freezer, log, sturing):
+    if sturing:
+        await doe("switch.turn_on", "sturing")
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    await tik(hass, freezer, p1=1000)
+    await tik(hass, freezer, p1=247 if sturing else 1000)
+    voor = "" if sturing else "(meelezen) "
+    assert log()[-1] == f"{voor}⚡ Ontladen bijgesteld naar 1005 W"
+    assert "gestart" in staat("sensor.laatste_actie")
+    aantal = len(log())
+    await tik(hass, freezer, p1=-5 if sturing else 1000)
+    assert len(log()) == aantal, "gelijk vermogen geeft geen regel"
+    await doe("switch.turn_off", "uitgebreide_log")
+    await tik(hass, freezer, p1=300 if sturing else 1500)
+    assert staat("sensor.berekend_vermogen") != "-1005"
+    assert len(log()) == aantal
+
+
+async def test_bijstelling_pas_in_de_log_als_hij_is_aangekomen(
+    hass, batterij, doe, freezer, log
+):
+    await doe("switch.turn_on", "sturing")
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    await tik(hass, freezer, p1=1000)
+    batterij.missers = 1
+    await tik(hass, freezer, p1=247)
+    assert not any("bijgesteld" in t for t in log())
+    await tik(hass, freezer, p1=247)
+    assert sum("bijgesteld naar 1005 W" in t for t in log()) == 1
 
 
 async def test_p1_valt_weg(hass, staat, doe, freezer):

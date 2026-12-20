@@ -53,6 +53,10 @@ _LOGGER = logging.getLogger(__name__)
 
 OPSLAAN_ELKE = 300  # s
 DETAILS_BEWAREN = 48 * 3600  # s
+# De wifi van de batterij laat wel eens een pakketje vallen. Pas als het zo vaak
+# achter elkaar misgaat, is het een probleem.
+POGINGEN = 3
+HERHAAL_PAUZE = 1  # s
 RUST = {"inputLimit": 0, "outputLimit": 0, "smartMode": 0}
 
 type ZendureConfigEntry = ConfigEntry[ZendureCoordinator]
@@ -96,6 +100,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         self.modus = Modus.STANDBY
         self.sturing = False
         self.bijladen = False
+        self.uitgebreide_log = True
         self.lopend: LopendeOpdracht | None = None
         self.laatste_actie: str | None = None
         self.laatste_actie_tijd: float | None = None
@@ -104,6 +109,9 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         # Instellingen die in RAM zijn gezet en nog naar Flash moeten.
         self._naar_flash: dict[str, int] = {}
         self._metingen: dict[str, Meting] = {}
+        self._lezen_mislukt = 0
+        self._schrijven_mislukt = 0
+        self._gelogd_vermogen = 0
         self._slot = asyncio.Lock()
         self._opslag: Store[dict[str, Any]] = Store(hass, 1, f"{DOMAIN}.toestand")
         self._detailopslag: Store[list[Any]] = Store(hass, 1, f"{DOMAIN}.details")
@@ -131,6 +139,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             self.sturing = data["sturing"]
             self.bijladen = data["bijladen"]
             self._naar_flash = data.get("naar_flash", {})
+            self.uitgebreide_log = data.get("uitgebreide_log", True)
         # Een oud handmatig vermogen mag na een herstart niet vanzelf starten.
         self.inst.handmatig_vermogen = 0
         self.details.extend(await self._detailopslag.async_load() or [])
@@ -147,6 +156,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
                 "sturing": self.sturing,
                 "bijladen": self.bijladen,
                 "naar_flash": self._naar_flash,
+                "uitgebreide_log": self.uitgebreide_log,
             }
         )
         if met_details:
@@ -210,7 +220,16 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             try:
                 rapport, self.ruw = await self.api.lees()
             except VerbindingFout as fout:
+                self._lezen_mislukt += 1
+                if self._lezen_mislukt < POGINGEN and self.data is not None:
+                    _LOGGER.debug("Uitlezen mislukt: %s", fout)
+                    return self.data
+                if self._lezen_mislukt == POGINGEN:
+                    self.log(f"⚠️ Batterij {POGINGEN} keer achter elkaar onbereikbaar")
                 raise UpdateFailed(f"Batterij niet bereikbaar: {fout}") from fout
+            if self._lezen_mislukt >= POGINGEN:
+                self.log("Batterij is weer bereikbaar")
+            self._lezen_mislukt = 0
             return await self._stap(rapport)
 
     async def _stap(self, rapport: Rapport) -> Toestand:
@@ -237,13 +256,37 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             self.inst.handmatig_vermogen = 0
             self.log("⌛ Maximale duur van handmatig bereikt, vermogen op 0 W")
         if besluit.commando:
-            await self._stuur(rapport, besluit)
+            verstuurd = await self._stuur(rapport, besluit)
+        else:
+            verstuurd = False
+            if self.regelaar.op_stand:
+                self._schrijven_gelukt()
+        if self._schrijven_mislukt >= POGINGEN:
+            besluit.problemen.append("Commando's komen niet aan")
+        self._log_bijstelling(besluit, verstuurd or not self.sturing)
         self._bewaar_detail(nu, rapport, p1, besluit)
         if nu - self._opgeslagen >= OPSLAAN_ELKE:
             await self.async_opslaan()
         return Toestand(rapport, besluit, p1.waarde)
 
-    async def _stuur(self, rapport: Rapport, besluit: Besluit) -> None:
+    def _log_bijstelling(self, b: Besluit, uitgevoerd: bool) -> None:
+        """Log een ander vermogen; starten en stoppen staan al in de log."""
+        if b.gebeurtenissen or not b.vermogen:
+            self._gelogd_vermogen = b.vermogen
+        elif uitgevoerd and b.vermogen != self._gelogd_vermogen:
+            self._gelogd_vermogen = b.vermogen
+            if self.uitgebreide_log:
+                wat = "🔋 Laden" if b.vermogen > 0 else "⚡ Ontladen"
+                fase = ", begrensd door de fase" if "door de fase" in b.reden else ""
+                self._logboek(f"{wat} bijgesteld naar {abs(b.vermogen)} W{fase}")
+
+    def _schrijven_gelukt(self) -> None:
+        if self._schrijven_mislukt >= POGINGEN:
+            self.log("Commando's komen weer aan")
+        self._schrijven_mislukt = 0
+
+    async def _stuur(self, rapport: Rapport, besluit: Besluit) -> bool:
+        """Verstuur het commando; mislukt het, dan volgt het de volgende ronde."""
         commando = dict(besluit.commando or {})
         if besluit.naar_flash:
             commando |= self._naar_flash
@@ -251,12 +294,32 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             await self.api.schrijf(rapport.sn, commando)
         except VerbindingFout as fout:
             self.regelaar.commando_mislukt()
-            besluit.problemen.append("Commando niet aangekomen")
-            _LOGGER.warning("Commando niet aangekomen: %s", fout)
-            return
+            self._schrijven_mislukt += 1
+            if self._schrijven_mislukt == POGINGEN:
+                _LOGGER.warning("Commando's komen niet aan: %s", fout)
+                self.log(f"⚠️ Commando {POGINGEN} keer achter elkaar niet aangekomen")
+            else:
+                _LOGGER.debug("Commando niet aangekomen: %s", fout)
+            return False
+        self._schrijven_gelukt()
         if besluit.naar_flash:
             self.tellers.flash_totaal += 1
             self._naar_flash = {}
+        return True
+
+    async def _schrijf_direct(self, waarden: dict[str, int]) -> Rapport:
+        """Lees en schrijf buiten de lus om, met enkele pogingen."""
+        for poging in range(1, POGINGEN + 1):
+            try:
+                rapport, _ = await self.api.lees()
+                await self.api.schrijf(rapport.sn, waarden)
+            except VerbindingFout:
+                if poging == POGINGEN:
+                    raise
+                await asyncio.sleep(HERHAAL_PAUZE)
+            else:
+                break
+        return rapport
 
     def _bewaar_detail(self, nu: float, r: Rapport, p1: Meting, b: Besluit) -> None:
         """Onthoud elke wijziging van het vermogen, 48 uur lang."""
@@ -270,13 +333,16 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
 
     def log(self, tekst: str) -> None:
         """Zet een gebeurtenis in het logboek en in 'Laatste actie'."""
+        self.laatste_actie = self._logboek(tekst)[:255]
+        self.laatste_actie_tijd = time.time()
+
+    def _logboek(self, tekst: str) -> str:
         if not self.sturing:
             tekst = f"(meelezen) {tekst}"
-        self.laatste_actie = tekst[:255]
-        self.laatste_actie_tijd = time.time()
         async_log_entry(
             self.hass, NAAM, tekst, DOMAIN, "select.zendure_integratie_modus"
         )
+        return tekst
 
     # ── Bediening ──────────────────────────────────────────────────────────
 
@@ -302,6 +368,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             if not aan:
                 await self._naar_rust()
             self.regelaar.reset()
+            self._schrijven_mislukt = 0
             if aan:
                 self.sturing = True
                 self.log("▶️ Sturing aangezet")
@@ -313,8 +380,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
     async def _naar_rust(self) -> None:
         """Zet de batterij op 0 W in Flash."""
         try:
-            rapport, _ = await self.api.lees()
-            await self.api.schrijf(rapport.sn, RUST | self._naar_flash)
+            await self._schrijf_direct(RUST | self._naar_flash)
         except VerbindingFout as fout:
             raise HomeAssistantError(
                 "De batterij antwoordt niet en is dus niet gestopt. De sturing blijft "
@@ -344,6 +410,11 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         self.bijladen = aan
         await self.async_bijwerken()
 
+    async def async_zet_uitgebreide_log(self, aan: bool) -> None:
+        """Log ook elke bijstelling van het vermogen, of alleen start en stop."""
+        self.uitgebreide_log = aan
+        await self.async_bijwerken()
+
     async def async_zet_apparaat(self, veld: str, waarde: int, tekst: str) -> None:
         """Wijzig een instelling in de batterij zelf."""
         if not self.sturing:
@@ -353,8 +424,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             )
         async with self._slot:
             try:
-                rapport, _ = await self.api.lees()
-                await self.api.schrijf(rapport.sn, {veld: waarde})
+                rapport = await self._schrijf_direct({veld: waarde})
             except VerbindingFout as fout:
                 raise HomeAssistantError(
                     f"Niet gelukt, de batterij antwoordt niet: {fout}"

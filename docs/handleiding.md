@@ -114,6 +114,7 @@ Meldt de log dat de batterij commando's niet uitvoert, zet *Sturing* dan uit en 
 | Zonder meting | 1000 W | Hoogste vermogen als de fasemeting wegvalt |
 | Stoppen zonder P1 na | 60 s | Geldt ook voor een P1 die stilstaat |
 | Regelinterval | 5 s | Hoe vaak er gemeten en bijgestuurd wordt |
+| Uitgebreide log | aan | Zet ook elke bijstelling van het vermogen in de log; uit = alleen starten, stoppen en meldingen |
 
 De stopgrens moet onder de startgrens liggen; bij laden telt ook de marge mee. Een combinatie die pendelt, wordt geweigerd.
 
@@ -147,6 +148,7 @@ Na de duur gaat de batterij vanzelf terug naar de gekozen modus, ook als de auto
 |---|---|
 | Op dit adres antwoordt geen batterij | Controleer het IP-adres en open `http://<ip-adres>/properties/report` |
 | P1-meting ontbreekt of staat stil | De P1-sensor gaf te lang geen nieuwe waarde. Een templatesensor meldt een gelijke waarde niet opnieuw: kies dan de oorspronkelijke sensor of verhoog *Stoppen zonder P1 na* |
+| Batterij onbereikbaar, of commando's komen niet aan | Het ging drie keer achter elkaar mis. Een enkele misser wordt stil opgevangen. Controleer de wifi bij de batterij |
 | Batterij voert commando's niet uit | Er stuurt waarschijnlijk nog iets anders: een ander pakket, HEMS of een eigen automatisering |
 | Zet eerst 'Sturing' aan | Tijdens het meelezen verandert de integratie niets aan de batterij |
 | Vermogen lager dan ingesteld | Kijk bij *Berekend vermogen*; daar staat de reden, bijvoorbeeld de fase |

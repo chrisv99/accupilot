@@ -6,6 +6,7 @@ from homeassistant.core import HomeAssistant
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.zendure_integratie import coordinator
 from custom_components.zendure_integratie.api import VerbindingFout, ZendureApi
 from custom_components.zendure_integratie.const import DOMAIN, NAAM
 from custom_components.zendure_integratie.kern.model import Rapport
@@ -27,6 +28,7 @@ class NepBatterij:
         self.velden: dict[str, Any] = {}
         self.geschreven: list[dict[str, int]] = []
         self.bereikbaar = self.schrijfbaar = True
+        self.missers = 0  # zoveel schrijfacties mislukken nog
 
     def lees(self) -> tuple[Rapport, dict[str, Any]]:
         if not self.bereikbaar:
@@ -48,6 +50,9 @@ class NepBatterij:
     def schrijf(self, waarden: dict[str, int]) -> None:
         if not (self.bereikbaar and self.schrijfbaar):
             raise VerbindingFout("stil")
+        if self.missers:
+            self.missers -= 1
+            raise VerbindingFout("pakketje kwijt")
         self.geschreven.append(waarden)
         self.velden.update(waarden)
 
@@ -67,6 +72,7 @@ def batterij(monkeypatch) -> NepBatterij:
     async def schrijf(self, sn, waarden):
         nep.schrijf(waarden)
 
+    monkeypatch.setattr(coordinator, "HERHAAL_PAUZE", 0)
     monkeypatch.setattr(ZendureApi, "lees", lees)
     monkeypatch.setattr(ZendureApi, "schrijf", schrijf)
     return nep

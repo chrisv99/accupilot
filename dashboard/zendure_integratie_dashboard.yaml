@@ -735,6 +735,8 @@ views:
             entities:
               - entity: number.zendure_integratie_regelinterval
                 name: Regelinterval
+              - entity: switch.zendure_integratie_uitgebreide_log
+                name: Uitgebreide log
               - entity: number.zendure_integratie_wisselvertraging
                 name: Wisselvertraging
               - entity: number.zendure_integratie_standby_vertraging
