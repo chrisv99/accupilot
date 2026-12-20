@@ -478,3 +478,9 @@ async def test_externe_opdrachten_blijven_uit_na_herstart(hass, entry, staat, do
     assert staat("switch.externe_opdrachten") == "off"
     await opdracht(doe)
     assert staat("sensor.opdracht") == "Geen"
+
+
+async def test_reden_bij_berekend_vermogen_met_hoofdletter(hass, doe):
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    attr = hass.states.get(f"sensor.{DOMAIN}_berekend_vermogen").attributes
+    assert attr["reden"] == "Nul op de meter"

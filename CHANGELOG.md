@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## Volgende versie
+
+- De reden bij *Berekend vermogen* en bij *Opdracht* begint met een hoofdletter.
+
 ## 0.2.1 (20 december 2026)
 
 - Kalibreert de batterij, dan stuurt Accupilot niets en laat de batterij haar gang gaan. Daarna neemt hij het weer over. Beide staan in de log.

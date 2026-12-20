@@ -149,9 +149,12 @@ def _kalibratie_dagen(c: ZendureCoordinator) -> int | None:
     return (dt_util.now().date() - dt_util.as_local(tijd).date()).days
 
 
+def _hoofdletter(tekst: str) -> str:
+    return tekst[:1].upper() + tekst[1:]
+
+
 def _reden(c: ZendureCoordinator) -> str:
-    reden = c.data.besluit.reden[:255]
-    return reden[:1].upper() + reden[1:]
+    return _hoofdletter(c.data.besluit.reden[:255])
 
 
 def _opdracht(c: ZendureCoordinator) -> dict[str, Any]:
@@ -160,7 +163,7 @@ def _opdracht(c: ZendureCoordinator) -> dict[str, Any]:
     return {
         "vermogen": c.lopend.opdracht.vermogen,
         "tot": dt_util.utc_from_timestamp(c.lopend.eind).isoformat(),
-        "reden": c.lopend.reden,
+        "reden": _hoofdletter(c.lopend.reden),
     }
 
 
@@ -215,7 +218,7 @@ SENSOREN = (
         lambda c: c.data.besluit.vermogen,
         "mdi:calculator",
         attributen=lambda c: {
-            "reden": c.data.besluit.reden,
+            "reden": _hoofdletter(c.data.besluit.reden),
             "meelezen": not c.sturing,
         },
     ),
