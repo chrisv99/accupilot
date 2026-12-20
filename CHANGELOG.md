@@ -1,6 +1,6 @@
 # Wijzigingen
 
-## Volgende versie
+## 0.2.2 (20 december 2026)
 
 - De reden bij *Berekend vermogen*, bij *Opdracht* en in *Regeldetails* begint met een hoofdletter.
 
