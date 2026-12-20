@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.1.3 (20 december 2026)
+
+- De sensoren *Nul import* en *Nul import vandaag* zijn vervallen en worden bij het bijwerken opgeruimd.
+- *Vermogen import* en *Vermogen export* zijn vervallen: *Vermogen* toont hetzelfde, met plus voor laden en min voor ontladen. De tellers *Energie import* en *Energie export* blijven.
+- *Reden* begint met een hoofdletter.
+
 ## 0.1.2 (20 december 2026)
 
 - Nieuw: schakelaar *Uitgebreide log*, standaard aan. Elke bijstelling van het vermogen staat dan in de log.

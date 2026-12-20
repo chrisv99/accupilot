@@ -36,13 +36,6 @@ async def async_setup_entry(
                     entity_category=EntityCategory.DIAGNOSTIC,
                 ),
             ),
-            NulImport(
-                c,
-                "binary_sensor",
-                BinarySensorEntityDescription(
-                    key="nul_import", name="Nul import", icon="mdi:leaf"
-                ),
-            ),
         ]
     )
 
@@ -72,12 +65,3 @@ class Probleem(ZendureEntity, BinarySensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         return {"problemen": self._problemen}
-
-
-class NulImport(ZendureEntity, BinarySensorEntity):
-    """Aan als het huis nu niets van het net afneemt."""
-
-    @property
-    def is_on(self) -> bool | None:
-        p1 = self.coordinator.data.p1
-        return None if p1 is None else p1 < 1

@@ -23,7 +23,6 @@ class Tellers:
     import_vandaag: float = 0.0
     export_vandaag: float = 0.0
     pv_vandaag: float = 0.0
-    nul_import_vandaag: float = 0.0  # seconden
     relais_vandaag: int = 0
     flash_totaal: int = 0
     laatste_kalibratie: float | None = None
@@ -44,14 +43,11 @@ class Tellers:
         """Standen om op te slaan."""
         return asdict(self)
 
-    def bijwerken(
-        self, nu: float, dag: str, r: Rapport, nul_import: bool = False
-    ) -> None:
+    def bijwerken(self, nu: float, dag: str, r: Rapport) -> None:
         """Tel de energie sinds de vorige meting erbij op."""
         if self.dag != dag:
             self.dag = dag
             self.import_vandaag = self.export_vandaag = self.pv_vandaag = 0.0
-            self.nul_import_vandaag = 0.0
             self.relais_vandaag = 0
         # Na een herstart is niet bekend of de accu net vol is of al langer.
         net_vol = self._vorig is not None and self._vorig[1].soc != 100
@@ -77,8 +73,6 @@ class Tellers:
         self.import_vandaag += laden
         self.export_vandaag += ontladen
         self.pv_vandaag += pv
-        if nul_import:
-            self.nul_import_vandaag += duur
 
         begin = nu // BAK * BAK
         if not self.bakken or self.bakken[-1][0] != begin:

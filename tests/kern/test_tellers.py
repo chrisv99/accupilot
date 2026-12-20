@@ -58,13 +58,6 @@ def test_relais():
     assert t.relais_vandaag == 2
 
 
-def test_nul_import():
-    t = Tellers()
-    for i in range(3):
-        t.bijwerken(NU + 5 * i, "a", r(), nul_import=True)
-    assert t.nul_import_vandaag == 10
-
-
 def test_kalibratie_alleen_bij_bereiken_van_100():
     t = Tellers()
     for i, soc in enumerate((99, 100, 100)):

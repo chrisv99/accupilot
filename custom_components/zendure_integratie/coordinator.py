@@ -236,9 +236,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         nu = time.time()
         p1 = self._meting(CONF_P1) or Meting()
         dag = dt_util.now().date().isoformat()
-        self.tellers.bijwerken(
-            nu, dag, rapport, nul_import=p1.waarde is not None and p1.waarde < 1
-        )
+        self.tellers.bijwerken(nu, dag, rapport)
         opdracht = self.actuele_opdracht(nu)
         besluit = self.regelaar.stap(
             nu,

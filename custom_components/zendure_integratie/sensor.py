@@ -149,6 +149,11 @@ def _kalibratie_dagen(c: ZendureCoordinator) -> int | None:
     return (dt_util.now().date() - dt_util.as_local(tijd).date()).days
 
 
+def _reden(c: ZendureCoordinator) -> str:
+    reden = c.data.besluit.reden[:255]
+    return reden[:1].upper() + reden[1:]
+
+
 def _opdracht(c: ZendureCoordinator) -> dict[str, Any]:
     if c.lopend is None:
         return {}
@@ -183,8 +188,6 @@ SENSOREN = (
     _procent("laadpercentage", "Laadpercentage", lambda c: _r(c).soc, device_class=SOC),
     _tekst("toestand", "Toestand", _toestand, "mdi:home-battery"),
     _vermogen("vermogen", "Vermogen", lambda c: _r(c).vermogen, "mdi:battery-charging"),
-    _vermogen("vermogen_import", "Vermogen import", lambda c: _r(c).naar_pack, LAAD),
-    _vermogen("vermogen_export", "Vermogen export", lambda c: _r(c).uit_pack, ONTLAAD),
     _vermogen(
         "vermogen_import_dc",
         "Vermogen import DC",
@@ -216,7 +219,7 @@ SENSOREN = (
             "meelezen": not c.sturing,
         },
     ),
-    _tekst("reden", "Reden", lambda c: c.data.besluit.reden[:255], "mdi:comment-text"),
+    _tekst("reden", "Reden", _reden, "mdi:comment-text"),
     _tekst(
         "laatste_actie",
         "Laatste actie",
@@ -309,16 +312,6 @@ SENSOREN = (
     _tekst("resterend_laden", "Resterend laden", _resterend(True), "mdi:timer-sand"),
     _tekst(
         "resterend_ontladen", "Resterend ontladen", _resterend(False), "mdi:timer-sand"
-    ),
-    Sensor(
-        key="nul_import_vandaag",
-        name="Nul import vandaag",
-        icon="mdi:leaf",
-        native_unit_of_measurement=UnitOfTime.HOURS,
-        device_class=SensorDeviceClass.DURATION,
-        state_class=SensorStateClass.TOTAL_INCREASING,
-        suggested_display_precision=1,
-        lees=lambda c: round(c.tellers.nul_import_vandaag / 3600, 2),
     ),
     # Techniek
     _temperatuur(

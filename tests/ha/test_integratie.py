@@ -14,6 +14,7 @@ from pytest_homeassistant_custom_component.common import (
 )
 import voluptuous as vol
 
+from custom_components.zendure_integratie import VERVALLEN
 from custom_components.zendure_integratie.const import DOMAIN
 from custom_components.zendure_integratie.diagnostics import (
     async_get_config_entry_diagnostics,
@@ -412,3 +413,23 @@ async def test_instelling_gaat_vanzelf_mee_bij_stilstand(hass, batterij, doe, fr
     await doe("select.select_option", "modus", option="Standby")
     await tik(hass, freezer, 15 * 60)
     assert batterij.geschreven[-1] == RUST | {"socSet": 900}
+
+
+async def test_vervallen_entiteiten_worden_opgeruimd(hass, entry):
+    register = er.async_get(hass)
+    for platform, sleutel in VERVALLEN:
+        register.async_get_or_create(
+            platform, DOMAIN, f"{DOMAIN}_{sleutel}", config_entry=entry
+        )
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    over = er.async_entries_for_config_entry(register, entry.entry_id)
+    namen = {e.unique_id for e in over}
+    assert not namen & {f"{DOMAIN}_{sleutel}" for _, sleutel in VERVALLEN}
+    assert f"{DOMAIN}_vermogen_import_dc" in namen
+
+
+async def test_reden_begint_met_een_hoofdletter(staat, doe):
+    assert staat("sensor.reden") == "Modus Standby"
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    assert staat("sensor.reden") == "Nul op de meter"
