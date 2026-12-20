@@ -41,6 +41,7 @@ class Regelaar:
 
     def reset(self) -> None:
         """Begin opnieuw, bijvoorbeeld na het aanzetten van de sturing."""
+        self._kalibreerde = False
         self._richting = STILSTAND  # richting van nul op de meter
         self._vorige_richting = STILSTAND
         self._gestopt: float | None = None
@@ -90,6 +91,15 @@ class Regelaar:
     ) -> Besluit:
         """Bepaal wat de batterij nu moet doen."""
         b = Besluit()
+        # Tijdens het kalibreren laten we de batterij met rust: alleen rekenen.
+        if r.kalibreren != self._kalibreerde:
+            self._kalibreerde = r.kalibreren
+            b.gebeurtenissen.append(
+                "🔧 Batterij kalibreert, Accupilot stuurt niets"
+                if r.kalibreren
+                else "🔧 Kalibreren klaar, Accupilot stuurt weer"
+            )
+        meelezen = meelezen or r.kalibreren
         if self._begin is None:
             self._begin = nu
         if not meelezen:
@@ -122,6 +132,12 @@ class Regelaar:
                 + f": {b.reden}"
             )
         self._maak_commando(b, nu, r, w, inst, meelezen)
+        if r.kalibreren:
+            b.reden = (
+                f"Kalibreren, niet gestuurd ({b.reden})"
+                if b.reden
+                else "Kalibreren, niet gestuurd"
+            )
         return b
 
     def _weg(self, nu: float, meting: Meting, inst: Instellingen) -> bool:

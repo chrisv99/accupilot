@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.2.1 (20 december 2026)
+
+- Kalibreert de batterij, dan stuurt Accupilot niets en laat de batterij haar gang gaan. Daarna neemt hij het weer over. Beide staan in de log.
+- Dashboard: de toestand bovenaan opent het detailvenster en er is een tegel *Kalibreren*.
+
 ## 0.2.0 (20 december 2026)
 
 - Nieuwe naam: **Accupilot**. De integratie heette eerst Zendure Integratie; met een eigen naam is duidelijk dat ze niet van Zendure is.

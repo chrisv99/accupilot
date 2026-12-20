@@ -72,6 +72,8 @@ Kies daarna een modus en laat *Sturing* nog uit. *Berekend vermogen* toont wat d
 
 Zet je *Sturing* weer uit, dan gaat de batterij eerst naar 0 W. Daarna leest de integratie alleen nog mee.
 
+**Kalibreren:** staat *Kalibreren* op *Ja*, dan stuurt Accupilot niets en laat hij de batterij haar gang gaan. Hij rekent wel door. Is het kalibreren klaar, dan neemt hij het meteen weer over. Beide staan in de log.
+
 ## 6. Testen op de batterij
 
 Dit kan alleen op het echte apparaat. Wacht na elke stap ongeveer 20 seconden.

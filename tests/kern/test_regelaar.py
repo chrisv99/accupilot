@@ -663,3 +663,30 @@ def test_p1_van_vlak_na_het_commando_telt_niet():
     # Gemeten 1 seconde na het commando, toen de batterij nog op 0 W stond.
     h.p1 = Meting(1000, h.nu + 1)
     assert h.stap().vermogen == -753
+
+
+# ── Kalibreren ─────────────────────────────────────────────────────────────
+
+
+def test_tijdens_kalibreren_geen_commandos():
+    h = Huis(Modus.HANDMATIG, handmatig_vermogen=800)
+    h.stap()
+    aantal = len(h.commandos)
+    h.velden["socStatus"] = 1
+    h.inst.handmatig_vermogen = -600
+    b = h.stappen(200, 10)
+    assert len(h.commandos) == aantal
+    assert h.flash == 0
+    assert b.reden.startswith("Kalibreren")
+    assert "🔧 Batterij kalibreert, Accupilot stuurt niets" in h.log
+
+
+def test_na_kalibreren_stuurt_hij_weer():
+    h = Huis(Modus.HANDMATIG, handmatig_vermogen=800)
+    h.velden["socStatus"] = 1
+    h.stappen(3)
+    assert not h.commandos
+    h.velden["socStatus"] = 0
+    h.stap()
+    assert h.vermogen == 800
+    assert h.log.count("🔧 Kalibreren klaar, Accupilot stuurt weer") == 1
