@@ -193,6 +193,13 @@ views:
             color: red
             grid_options:
               columns: 6
+          - type: tile
+            entity: sensor.accupilot_kalibreren
+            name: Kalibreren
+            icon: mdi:battery-heart-variant
+            color: purple
+            grid_options:
+              columns: 6
           - type: custom:echarts-card
             section_mode: true
             layout: classic
