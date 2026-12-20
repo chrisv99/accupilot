@@ -38,6 +38,14 @@ views:
               - condition: state
                 entity: binary_sensor.zendure_integratie_probleem
                 state: "on"
+          - type: markdown
+            content: >-
+              **Externe opdrachten worden genegeerd.** De gekozen modus geldt tot
+              je ze weer toestaat.
+            visibility:
+              - condition: state
+                entity: switch.zendure_integratie_externe_opdrachten
+                state: "off"
           - type: tile
             entity: switch.zendure_integratie_sturing
             name: Sturing
@@ -106,6 +114,17 @@ views:
               - condition: state
                 entity: select.zendure_integratie_modus
                 state: Handmatig
+          - type: tile
+            entity: switch.zendure_integratie_externe_opdrachten
+            name: Externe opdrachten
+            icon: mdi:clipboard-check-outline
+            color: green
+            grid_options:
+              columns: 12
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
           - type: tile
             entity: sensor.zendure_integratie_opdracht
             name: Opdracht

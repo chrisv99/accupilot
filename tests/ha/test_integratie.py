@@ -433,3 +433,63 @@ async def test_reden_begint_met_een_hoofdletter(staat, doe):
     assert staat("sensor.reden") == "Modus Standby"
     await doe("select.select_option", "modus", option="Nul op de meter")
     assert staat("sensor.reden") == "Nul op de meter"
+
+
+async def opdracht(doe, modus="Snel laden", duur=15):
+    await doe(f"{DOMAIN}.geef_opdracht", modus=modus, duur=duur)
+
+
+async def test_externe_opdrachten_uit_stopt_en_negeert(staat, doe, log):
+    assert staat("switch.externe_opdrachten") == "on"
+    await opdracht(doe)
+    assert staat("sensor.berekend_vermogen") == "2400"
+    await doe("switch.turn_off", "externe_opdrachten")
+    assert staat("sensor.opdracht") == "Geen"
+    assert staat("sensor.berekend_vermogen") == "0"
+    for _ in range(3):
+        await opdracht(doe)
+    assert staat("sensor.opdracht") == "Geen"
+    assert sum("genegeerd" in t for t in log()) == 1
+    await doe("switch.turn_on", "externe_opdrachten")
+    assert staat("sensor.opdracht") == "Geen", "een oude opdracht komt niet terug"
+    await opdracht(doe)
+    assert staat("sensor.opdracht") == "Snel laden"
+
+
+async def test_externe_opdrachten_uit_stopt_de_batterij(batterij, doe):
+    await doe("switch.turn_on", "sturing")
+    await opdracht(doe)
+    assert batterij.velden["inputLimit"] == 2400
+    await doe("switch.turn_off", "externe_opdrachten")
+    assert batterij.velden["inputLimit"] == 0
+
+
+@pytest.mark.parametrize("keuze", ["Snel ontladen", "Standby"])
+async def test_eigen_keuze_tijdens_opdracht_wint_blijvend(staat, doe, keuze):
+    # Ook als je de modus kiest die al gekozen was (Standby).
+    await opdracht(doe)
+    await doe("select.select_option", "modus", option=keuze)
+    assert staat("switch.externe_opdrachten") == "off"
+    await opdracht(doe)
+    assert staat("sensor.opdracht") == "Geen"
+    assert staat("select.modus") == keuze
+
+
+async def test_eigen_keuze_zonder_opdracht_laat_de_schakelaar_aan(
+    hass, staat, doe, freezer
+):
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    assert staat("switch.externe_opdrachten") == "on"
+    await opdracht(doe, duur=1)
+    await tik(hass, freezer, 61)
+    await doe("select.select_option", "modus", option="Standby")
+    assert staat("switch.externe_opdrachten") == "on"
+
+
+async def test_externe_opdrachten_blijven_uit_na_herstart(hass, entry, staat, doe):
+    await doe("switch.turn_off", "externe_opdrachten")
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert staat("switch.externe_opdrachten") == "off"
+    await opdracht(doe)
+    assert staat("sensor.opdracht") == "Geen"

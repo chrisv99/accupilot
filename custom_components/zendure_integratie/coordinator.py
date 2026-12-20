@@ -101,6 +101,8 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         self.sturing = False
         self.bijladen = False
         self.uitgebreide_log = True
+        self.externe_opdrachten = True
+        self._negeren_gemeld = False
         self.lopend: LopendeOpdracht | None = None
         self.laatste_actie: str | None = None
         self.laatste_actie_tijd: float | None = None
@@ -140,6 +142,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
             self.bijladen = data["bijladen"]
             self._naar_flash = data.get("naar_flash", {})
             self.uitgebreide_log = data.get("uitgebreide_log", True)
+            self.externe_opdrachten = data.get("externe_opdrachten", True)
         # Een oud handmatig vermogen mag na een herstart niet vanzelf starten.
         self.inst.handmatig_vermogen = 0
         self.details.extend(await self._detailopslag.async_load() or [])
@@ -157,6 +160,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
                 "bijladen": self.bijladen,
                 "naar_flash": self._naar_flash,
                 "uitgebreide_log": self.uitgebreide_log,
+                "externe_opdrachten": self.externe_opdrachten,
             }
         )
         if met_details:
@@ -350,12 +354,15 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         await self.async_refresh()
 
     async def async_zet_modus(self, modus: Modus) -> None:
-        """Kies een modus; een lopende opdracht vervalt daarmee."""
+        """Kies een modus. Loopt er een opdracht, dan wint de eigen keuze blijvend."""
+        overruled = self.lopend is not None and time.time() < self.lopend.eind
         if self.modus == Modus.HANDMATIG != modus:
             self.inst.handmatig_vermogen = 0
         self.modus = modus
         self.lopend = None
         self.log(f"⚙️ Modus gekozen: {modus}")
+        if overruled:
+            self._externe_opdrachten_uit()
         await self.async_bijwerken()
 
     async def async_zet_sturing(self, aan: bool) -> None:
@@ -408,6 +415,23 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         self.bijladen = aan
         await self.async_bijwerken()
 
+    def _externe_opdrachten_uit(self) -> None:
+        self.externe_opdrachten = False
+        self._negeren_gemeld = False
+        self.lopend = None
+        self.log(f"✋ Externe opdrachten uit, modus {self.modus} geldt")
+
+    async def async_zet_externe_opdrachten(self, aan: bool) -> None:
+        """Sta opdrachten van buiten toe, of stop en negeer ze."""
+        if aan == self.externe_opdrachten:
+            return
+        if aan:
+            self.externe_opdrachten = True
+            self.log("📋 Externe opdrachten weer toegestaan")
+        else:
+            self._externe_opdrachten_uit()
+        await self.async_bijwerken()
+
     async def async_zet_uitgebreide_log(self, aan: bool) -> None:
         """Log ook elke bijstelling van het vermogen, of alleen start en stop."""
         self.uitgebreide_log = aan
@@ -436,6 +460,12 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         self, opdracht: Opdracht, duur: timedelta, reden: str
     ) -> None:
         """Voer tijdelijk iets anders uit dan de gekozen modus."""
+        if not self.externe_opdrachten:
+            # Een strategie herhaalt haar opdracht steeds: meld het één keer.
+            if not self._negeren_gemeld:
+                self._negeren_gemeld = True
+                self.log(f"✋ Opdracht genegeerd: {opdracht.modus}")
+            return
         nieuw = self.lopend is None or self.lopend.opdracht != opdracht
         eind = time.time() + duur.total_seconds()
         self.lopend = LopendeOpdracht(opdracht, eind, reden)

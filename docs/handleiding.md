@@ -114,6 +114,7 @@ Meldt de log dat de batterij commando's niet uitvoert, zet *Sturing* dan uit en 
 | Zonder meting | 1000 W | Hoogste vermogen als de fasemeting wegvalt |
 | Stoppen zonder P1 na | 60 s | Geldt ook voor een P1 die stilstaat |
 | Regelinterval | 5 s | Hoe vaak er gemeten en bijgestuurd wordt |
+| Externe opdrachten | aan | Uit = opdrachten van een strategie of automatisering negeren |
 | Uitgebreide log | aan | Zet ook elke bijstelling van het vermogen in de log; uit = alleen starten, stoppen en meldingen |
 
 De stopgrens moet onder de startgrens liggen; bij laden telt ook de marge mee. Een combinatie die pendelt, wordt geweigerd.
@@ -140,7 +141,9 @@ data:
   reden: goedkoop kwartier
 ```
 
-Na de duur gaat de batterij vanzelf terug naar de gekozen modus, ook als de automatisering is vastgelopen. Kies je zelf een modus, dan vervalt de opdracht. Na een herstart ook.
+Na de duur gaat de batterij vanzelf terug naar de gekozen modus, ook als de automatisering is vastgelopen. Na een herstart is de opdracht ook weg.
+
+**Zelf ingrijpen:** zet *Externe opdrachten* uit. Een lopende opdracht stopt dan meteen en nieuwe worden genegeerd, ook na een herstart. De gekozen modus geldt. Kies je zelf een modus terwijl er een opdracht loopt, dan gaat deze schakelaar vanzelf uit. Zet hem zelf weer aan als opdrachten weer mogen. Zet de modus eerst terug op *Nul op de meter*: daar valt de batterij op terug als een opdracht afloopt.
 
 ## 9. Als er iets niet werkt
 

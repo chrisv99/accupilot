@@ -25,6 +25,11 @@ UITGEBREIDE_LOG = SwitchEntityDescription(
     icon="mdi:text-box-multiple-outline",
     entity_category=EntityCategory.CONFIG,
 )
+EXTERNE_OPDRACHTEN = SwitchEntityDescription(
+    key="externe_opdrachten",
+    name="Externe opdrachten",
+    icon="mdi:clipboard-check-outline",
+)
 TERUGLEVERING = SwitchEntityDescription(
     key="pv_teruglevering",
     name="PV-teruglevering toestaan",
@@ -44,6 +49,7 @@ async def async_setup_entry(
         Sturing(c, "switch", STURING),
         Bijladen(c, "switch", BIJLADEN),
         UitgebreideLog(c, "switch", UITGEBREIDE_LOG),
+        ExterneOpdrachten(c, "switch", EXTERNE_OPDRACHTEN),
     ]
     if c.data.rapport.teruglevering is not None:
         lijst.append(Teruglevering(c, "switch", TERUGLEVERING))
@@ -90,6 +96,20 @@ class UitgebreideLog(ZendureEntity, SwitchEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self.coordinator.async_zet_uitgebreide_log(False)
+
+
+class ExterneOpdrachten(ZendureEntity, SwitchEntity):
+    """Uit = opdrachten van een strategie of automatisering negeren."""
+
+    @property
+    def is_on(self) -> bool:
+        return self.coordinator.externe_opdrachten
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self.coordinator.async_zet_externe_opdrachten(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self.coordinator.async_zet_externe_opdrachten(False)
 
 
 class Teruglevering(ZendureEntity, SwitchEntity):

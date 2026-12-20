@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.1.4 (20 december 2026)
+
+- Nieuw: schakelaar *Externe opdrachten*, standaard aan. Uit stopt een lopende opdracht en negeert nieuwe, tot je hem weer aanzet.
+- Kies je zelf een modus terwijl er een opdracht loopt, dan gaat die schakelaar vanzelf uit.
+
 ## 0.1.3 (20 december 2026)
 
 - De sensoren *Nul import* en *Nul import vandaag* zijn vervallen en worden bij het bijwerken opgeruimd.
