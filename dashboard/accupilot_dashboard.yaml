@@ -22,6 +22,10 @@ views:
               - type: entity
                 entity: sensor.accupilot_toestand
                 color: "#01a180"
+                show_state: true
+                show_icon: true
+                tap_action:
+                  action: more-info
           - type: markdown
             content: >-
               **Meelezen.** De integratie stuurt de batterij niet aan, maar laat
