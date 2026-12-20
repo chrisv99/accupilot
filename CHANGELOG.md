@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.1.1 (20 december 2026)
+
+- Teksten in de integratie, het dashboard en de handleiding zijn algemener gemaakt.
+- Overstappen van Gielz staat nu in een eigen bestand.
+- De herkomst in de README is preciezer beschreven.
+
+Aan de werking is niets veranderd.
+
 ## 0.1.0 (20 december 2026)
 
 Eerste versie, bedoeld om te testen.

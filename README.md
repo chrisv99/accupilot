@@ -1,6 +1,6 @@
 # Zendure Integratie
 
-Home Assistant-integratie die een Zendure-thuisbatterij lokaal aanstuurt, zonder cloud. Ze vervangt het YAML-pakket en de automatisering van [Gielz](https://github.com/Gielz1986/Zendure-HA-zenSDK), zonder de modi voor dynamische prijzen.
+Home Assistant-integratie die een Zendure-thuisbatterij lokaal aanstuurt, zonder cloud.
 
 > **Versie 0.1 is een testversie.** De rekenregels zijn getest met een nagebootste batterij, nog niet met een echte. Begin met meelezen en volg de [handleiding](docs/handleiding.md).
 
@@ -33,7 +33,7 @@ Nodig: Home Assistant 2026.10 of nieuwer, een P1-meter met actueel vermogen en e
 2. Herstart Home Assistant.
 3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen** en kies *Zendure Integratie*.
 
-De [handleiding](docs/handleiding.md) beschrijft alle stappen, ook overstappen vanaf Gielz en weer terug.
+De [handleiding](docs/handleiding.md) beschrijft alle stappen. Gebruik je nu het pakket van Gielz, lees dan ook [Overstappen van Gielz](docs/overstappen-van-gielz.md).
 
 ## Tests
 
@@ -46,6 +46,11 @@ De rekenregels staan in `custom_components/zendure_integratie/kern` en gebruiken
 
 ## Herkomst en licentie
 
-De regelformules, een deel van de sensoren en de gebruikte velden van de batterij komen uit [Zendure-HA-zenSDK van Gielz](https://github.com/Gielz1986/Zendure-HA-zenSDK), Copyright (c) 2026 Michiel Hofker. Voor deze integratie zijn ze omgezet naar Python en aangepast: één vaste regellus, stopgrenzen, fasebewaking, andere beveiligingen en andere namen. De licentie van Gielz staat in [LICENSE-Gielz](LICENSE-Gielz).
+De meetwaarden komen uit de lokale API van Zendure. De code is nieuw geschreven, met [Zendure-HA-zenSDK van Gielz](https://github.com/Gielz1986/Zendure-HA-zenSDK), Copyright (c) 2026 Michiel Hofker, als uitgangspunt. Daaruit komen:
+
+- de opzet van Nul op de meter: de marges, de start op 75% en de start vanuit stilstand;
+- de tabel van accutype naar capaciteit, de grenzen voor celbalans en wifisignaal, en de betekenis van enkele codes.
+
+Aangepast of nieuw zijn onder meer de vaste regellus, de stopgrenzen, de fasebewaking, de beveiligingen en de namen. De licentie van Gielz staat in [LICENSE-Gielz](LICENSE-Gielz).
 
 Deze integratie is gratis voor persoonlijk, niet-commercieel gebruik. Zie [LICENSE](LICENSE). Dit project hoort niet bij Zendure.

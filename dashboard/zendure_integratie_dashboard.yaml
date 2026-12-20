@@ -48,11 +48,11 @@ views:
             tap_action:
               action: toggle
               confirmation:
-                text: Sturing aan- of uitzetten? Zet Gielz uit voordat je de sturing aanzet.
+                text: Sturing aan- of uitzetten? Zet andere aansturing van de batterij uit voordat je de sturing aanzet.
             icon_tap_action:
               action: toggle
               confirmation:
-                text: Sturing aan- of uitzetten? Zet Gielz uit voordat je de sturing aanzet.
+                text: Sturing aan- of uitzetten? Zet andere aansturing van de batterij uit voordat je de sturing aanzet.
           - type: tile
             entity: sensor.zendure_integratie_laadpercentage
             name: Accu

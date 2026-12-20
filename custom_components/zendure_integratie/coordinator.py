@@ -389,7 +389,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
     async def async_zet_tellers(
         self, energie_import: float | None, energie_export: float | None
     ) -> None:
-        """Neem tellerstanden over, bijvoorbeeld van Gielz."""
+        """Neem tellerstanden over, bijvoorbeeld van een ander pakket."""
         if energie_import is not None:
             self.tellers.energie_import = energie_import
         if energie_export is not None:

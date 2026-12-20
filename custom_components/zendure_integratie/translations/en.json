@@ -19,8 +19,8 @@
           "fase_stroom_sensor": "Optional, for phase protection. Must turn negative when exporting.",
           "fase_spanning_sensor": "Optional. Without a sensor, 230 V is assumed.",
           "max_fasestroom": "Only used if you selected a phase current. Stay below your fuse rating.",
-          "start_import": "For example the Gielz import total.",
-          "start_export": "For example the Gielz export total."
+          "start_import": "For example the total from your previous package.",
+          "start_export": "For example the total from your previous package."
         }
       },
       "reconfigure": {

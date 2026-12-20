@@ -446,7 +446,7 @@ class Regelaar:
             b,
             "bevestiging",
             "⚠️ Batterij voert commando's niet uit. Stuurt er nog iets anders, "
-            "zoals Gielz of HEMS in de Zendure-app?"
+            "zoals een ander pakket of HEMS in de Zendure-app?"
             if mis
             else None,
             "Batterij voert commando's weer uit",

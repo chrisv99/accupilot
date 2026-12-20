@@ -19,8 +19,8 @@
           "fase_stroom_sensor": "Optioneel, voor fasebewaking. Moet negatief worden bij teruglevering.",
           "fase_spanning_sensor": "Optioneel. Zonder sensor wordt met 230 V gerekend.",
           "max_fasestroom": "Wordt alleen gebruikt als je een fasestroom hebt gekozen. Blijf onder je zekering.",
-          "start_import": "Bijvoorbeeld de stand van Energie Import bij Gielz.",
-          "start_export": "Bijvoorbeeld de stand van Energie Export bij Gielz."
+          "start_import": "Bijvoorbeeld het totaal van je vorige pakket.",
+          "start_export": "Bijvoorbeeld het totaal van je vorige pakket."
         }
       },
       "reconfigure": {
