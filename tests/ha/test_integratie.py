@@ -385,7 +385,7 @@ async def test_regeldetails(hass, doe):
         DOMAIN, "regeldetails", {"aantal": 1}, blocking=True, return_response=True
     )
     assert uitkomst["regels"][0]["nieuw_vermogen"] == 2400
-    assert uitkomst["regels"][0]["reden"] == "modus Snel laden"
+    assert uitkomst["regels"][0]["reden"] == "Modus Snel laden"
 
 
 async def test_diagnose_zonder_serienummer_en_adres(hass, entry):

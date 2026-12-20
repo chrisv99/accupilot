@@ -2,7 +2,7 @@
 
 ## Volgende versie
 
-- De reden bij *Berekend vermogen* en bij *Opdracht* begint met een hoofdletter.
+- De reden bij *Berekend vermogen*, bij *Opdracht* en in *Regeldetails* begint met een hoofdletter.
 
 ## 0.2.1 (20 december 2026)
 

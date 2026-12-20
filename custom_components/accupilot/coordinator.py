@@ -328,7 +328,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         if self.details and self.details[-1][4] == b.vermogen:
             return
         moment = dt_util.utc_from_timestamp(nu).isoformat(timespec="seconds")
-        self.details.append([moment, p1.waarde, r.vermogen, r.soc, b.vermogen, b.reden])
+        self.details.append([moment, p1.waarde, r.vermogen, r.soc, b.vermogen, b.reden[:1].upper() + b.reden[1:]])
         grens = dt_util.utc_from_timestamp(nu - DETAILS_BEWAREN).isoformat()
         while self.details and self.details[0][0] < grens:
             self.details.popleft()
