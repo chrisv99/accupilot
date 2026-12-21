@@ -437,24 +437,10 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.accupilot_flash_schrijfacties
-            name: Naar Flash
-            icon: mdi:floppy
-            color: grey
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.accupilot_laatste_kalibratie_dagen
-            name: Sinds kalibratie
-            icon: mdi:battery-sync
-            color: grey
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.accupilot_signaalsterkte
-            name: Wifi
-            icon: mdi:wifi
-            color: grey
+            entity: number.accupilot_max_ontlaadvermogen
+            name: Max. ontladen
+            icon: mdi:battery-arrow-up
+            color: orange
             grid_options:
               columns: 6
           - type: tile
@@ -462,13 +448,6 @@ views:
             name: Max. laden
             icon: mdi:battery-arrow-down
             color: teal
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: number.accupilot_max_ontlaadvermogen
-            name: Max. ontladen
-            icon: mdi:battery-arrow-up
-            color: orange
             grid_options:
               columns: 6
           - type: tile
@@ -481,6 +460,13 @@ views:
             entity: number.accupilot_maximaal_laadpercentage
             name: Max %
             color: green
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.accupilot_laatste_kalibratie_dagen
+            name: Sinds kalibratie
+            icon: mdi:battery-sync
+            color: grey
             grid_options:
               columns: 6
       - type: grid
