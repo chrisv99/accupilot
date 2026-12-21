@@ -1,8 +1,13 @@
 # Accupilot
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/accupilot/brand/dark_logo.png">
+  <img src="custom_components/accupilot/brand/logo.png" alt="Logo van Accupilot" height="96">
+</picture>
+
 Home Assistant-integratie die een Zendure-thuisbatterij lokaal aanstuurt, zonder cloud. Accupilot is een eigen project en hoort niet bij Zendure.
 
-> **Versie 0.2 is een testversie.** De rekenregels zijn getest met een nagebootste batterij, nog niet met een echte. Begin met meelezen en volg de [handleiding](docs/handleiding.md).
+> **Versie 0.2 is een testversie.** Alle modi zijn kort getest op één echte SolarFlow 4000 MixAC+. Nog niet op een echte batterij getest: laden op zonne-overschot, de fasebewaking, noodstroom, PV-teruglevering, opdrachten van buitenaf en kalibreren. Begin met meelezen en volg de [handleiding](docs/handleiding.md).
 
 Gemaakt voor een SolarFlow 4000 MixAC+ met één omvormer en één accu. Andere modellen met de lokale Zendure-API werken misschien ook, maar dat is niet getest.
 

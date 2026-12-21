@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## Nog niet uitgebracht
+
+- Accupilot heeft een eigen logo, ook te zien in Home Assistant.
+
 ## 0.2.3 (21 december 2026)
 
 - *Rendement ontladen 24 uur* telt het eigen verbruik van de batterij in rust niet meer mee. Op dagen met weinig ontladen was het rendement daardoor veel te laag. Na het bijwerken duurt het hooguit 24 uur voordat de oude metingen eruit zijn.
