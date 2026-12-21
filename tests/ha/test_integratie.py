@@ -484,3 +484,14 @@ async def test_reden_bij_berekend_vermogen_met_hoofdletter(hass, doe):
     await doe("select.select_option", "modus", option="Nul op de meter")
     attr = hass.states.get(f"sensor.{DOMAIN}_berekend_vermogen").attributes
     assert attr["reden"] == "Nul op de meter"
+
+
+async def test_oude_bijlaadgrens_wordt_opgeruimd(hass, entry, staat):
+    register = er.async_get(hass)
+    oud = register.async_get_or_create(
+        "number", DOMAIN, f"{DOMAIN}_bijladen_onder", config_entry=entry
+    )
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert register.async_get(oud.entity_id) is None
+    assert staat("number.bijladen_daling") == "3"

@@ -227,11 +227,11 @@ class Instellingen:
     ontladen_stopvertraging: float = 60
     oplaadmarge: float = 50
     ontlaadmarge: float = 5
-    wisselvertraging: float = 10
+    wisselvertraging: float = 60
     standby_vertraging: float = 15
     handmatig_vermogen: float = 0
     handmatig_maximale_duur: float = 0
-    bijladen_onder: float = 10
+    bijladen_daling: float = 3  # % onder het minimale laadpercentage
     bijlaadvermogen: float = 1000
     max_fasestroom: float = 16
     veilig_vermogen: float = 1000

@@ -15,7 +15,7 @@ from .entity import ZendureEntity
 STURING = SwitchEntityDescription(key="sturing", name="Sturing", icon="mdi:steering")
 BIJLADEN = SwitchEntityDescription(
     key="bijladen",
-    name="Bijladen onder ondergrens",
+    name="Bijladen onder minimum",
     icon="mdi:lifebuoy",
     entity_category=EntityCategory.CONFIG,
 )
@@ -71,7 +71,7 @@ class Sturing(ZendureEntity, SwitchEntity):
 
 
 class Bijladen(ZendureEntity, SwitchEntity):
-    """Bijladen als de accu onder de ondergrens komt."""
+    """Bijladen als de accu te ver onder het minimum zakt."""
 
     @property
     def is_on(self) -> bool:

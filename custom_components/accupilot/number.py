@@ -70,7 +70,7 @@ INSTELLINGEN = (
     _getal("wisselvertraging", "Wisselvertraging", KLOK, 0, 900, SEC),
     _getal("standby_vertraging", "Wachttijd naar Flash", KLOK, 5, 120, MIN),
     _getal("handmatig_maximale_duur", "Handmatig maximale duur", KLOK, 0, 1440, MIN),
-    _getal("bijladen_onder", "Bijladen onder", "mdi:lifebuoy", 0, 50, PERCENTAGE),
+    _getal("bijladen_daling", "Bijladen na daling", "mdi:lifebuoy", 1, 10, PERCENTAGE),
     _getal("bijlaadvermogen", "Bijlaadvermogen", "mdi:lifebuoy", 100, 4000, W),
     _getal(
         "max_fasestroom",

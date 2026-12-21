@@ -418,7 +418,7 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
         await self.async_bijwerken()
 
     async def async_zet_bijladen(self, aan: bool) -> None:
-        """Zet het bijladen onder de ondergrens aan of uit."""
+        """Zet het bijladen onder het minimum aan of uit."""
         self.bijladen = aan
         await self.async_bijwerken()
 

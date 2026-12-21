@@ -765,13 +765,13 @@ views:
             icon: mdi:lifebuoy
           - type: markdown
             text_only: true
-            content: Laadt de accu bij van het net als hij te leeg raakt.
+            content: Laadt van het net als de accu te ver onder het minimum zakt, en stopt op het minimum.
           - type: entities
             entities:
               - entity: switch.accupilot_bijladen
                 name: Bijladen
-              - entity: number.accupilot_bijladen_onder
-                name: Bijladen onder
+              - entity: number.accupilot_bijladen_daling
+                name: Starten na daling
               - entity: number.accupilot_bijlaadvermogen
                 name: Vermogen
       - type: grid

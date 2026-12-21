@@ -16,6 +16,7 @@ from homeassistant.core import (
 )
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 import voluptuous as vol
 
@@ -105,6 +106,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ZendureConfigEntry) -> bool:
     """Start de integratie."""
+    register = er.async_get(hass)
+    # Tot en met 0.2.4 had bijladen een vast percentage als grens.
+    if oud := register.async_get_entity_id(
+        "number", DOMAIN, f"{DOMAIN}_bijladen_onder"
+    ):
+        register.async_remove(oud)
     coordinator = ZendureCoordinator(hass, entry)
     await coordinator.async_laden()
     await coordinator.async_config_entry_first_refresh()

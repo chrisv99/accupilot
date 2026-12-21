@@ -321,20 +321,32 @@ def test_limiet_van_de_batterij_zelf(limiet):
 # ── SOC-bijladen ───────────────────────────────────────────────────────────
 
 
-def bijlaadhuis(modus, soc=8, **kw):
-    h = Huis(modus, soc=soc, bijladen_onder=10, bijlaadvermogen=1000, **kw)
+def bijlaadhuis(modus, soc=17, **kw):
+    h = Huis(modus, soc=soc, bijladen_daling=3, bijlaadvermogen=1000, **kw)
+    h.velden["minSoc"] = 200
     h.bijladen = True
     return h
 
 
-@pytest.mark.parametrize("modus", [Modus.STANDBY, Modus.NOM, Modus.ALLEEN_ONTLADEN])
+@pytest.mark.parametrize(
+    "modus", [Modus.STANDBY, Modus.NOM, Modus.ALLEEN_ONTLADEN, Modus.SNEL_ONTLADEN]
+)
 def test_bijladen(modus):
-    h = bijlaadhuis(modus)
-    assert h.stap().vermogen == 1000
-    h.velden["electricLevel"] = 11
-    assert h.stap().vermogen == 1000
-    h.velden["electricLevel"] = 12
-    assert h.stap().vermogen == 0
+    h = bijlaadhuis(modus, soc=18)
+    assert h.stap().vermogen == 0, "nog maar 2% onder het minimum"
+    for soc, vermogen in ((17, 1000), (18, 1000), (19, 1000), (20, 0), (18, 0)):
+        h.velden["electricLevel"] = soc
+        assert h.stap().vermogen == vermogen, soc
+
+
+def test_bijladen_wisselt_niet_af_met_ontladen():
+    h = bijlaadhuis(Modus.NOM, soc=17, vraag=1500)
+    h.stap()
+    assert h.vermogen == 1000
+    h.velden["electricLevel"] = 20
+    h.stappen(200)
+    assert h.vermogen == 0
+    assert {c["acMode"] for c in h.commandos if "acMode" in c} == {1}
 
 
 def test_bijladen_staat_standaard_uit():
@@ -344,7 +356,7 @@ def test_bijladen_staat_standaard_uit():
 
 
 def test_bijladen_niet_op_de_grens():
-    assert bijlaadhuis(Modus.STANDBY, soc=10).stap().vermogen == 0
+    assert bijlaadhuis(Modus.STANDBY, soc=20).stap().vermogen == 0
 
 
 def test_bijladen_gaat_handmatig_niet_voor():

@@ -22,7 +22,6 @@ STIL = 30  # W; daaronder geldt de batterij als stilstaand
 STARTFACTOR = 0.75  # eerste stap van nul op de meter, tegen doorschieten
 FASE_STIJGING = 200  # W per stap waarmee een begrensd vermogen terugkomt
 INREGELEN = 2  # s die de batterij nodig heeft om een commando uit te voeren
-BIJLAAD_MARGE = 2  # % boven de ondergrens waar bijladen stopt
 FLASH_WACHT = 60  # s tussen twee pogingen om naar Flash te gaan
 BEVESTIGEN_NA = 3  # zoveel keer niet uitgevoerd = probleem
 
@@ -328,21 +327,23 @@ class Regelaar:
     ) -> int:
         if not aan or modus in (Modus.HANDMATIG, Modus.SNEL_LADEN):
             self._bijladen = False
-        elif r.soc < inst.bijladen_onder:
-            self._bijladen = True
-        elif r.soc >= inst.bijladen_onder + BIJLAAD_MARGE:
+        elif r.soc >= r.min_soc:
+            # Precies op het minimum stoppen: daar mag de accu nog niet
+            # ontladen, dus laden en ontladen kunnen elkaar niet afwisselen.
             self._bijladen = False
+        elif r.soc <= r.min_soc - inst.bijladen_daling:
+            self._bijladen = True
         self._meld(
             b,
             "bijladen",
-            f"🛟 Accu onder {inst.bijladen_onder:.0f}%, bijladen gestart"
+            f"🛟 Accu op {r.soc}%, bijladen tot {r.min_soc}% gestart"
             if self._bijladen
             else None,
             "Bijladen klaar",
         )
         if not self._bijladen or w >= inst.bijlaadvermogen:
             return w
-        b.reden = "bijladen tot de ondergrens"
+        b.reden = f"bijladen tot het minimum van {r.min_soc}%"
         return int(inst.bijlaadvermogen)
 
     def _soc_grenzen(

@@ -109,10 +109,10 @@ Meldt de log dat de batterij commando's niet uitvoert, zet *Sturing* dan uit en 
 | Stopvertraging | 60 s | Zo lang moet het vermogen te laag zijn |
 | Marge bij laden | 50 W | Zoveel blijft er naar het net gaan |
 | Marge bij ontladen | 5 W | Zoveel ontlaadt hij extra |
-| Wisselvertraging | 10 s | Rust tussen laden en ontladen |
+| Wisselvertraging | 60 s | Rust tussen laden en ontladen |
 | Stilstand tot Flash | 15 min | Daarna terug van RAM naar Flash |
-| Bijladen | uit | Laadt van het net als de accu onder de grens komt |
-| Bijladen onder | 10% | Stopt 2% boven deze grens |
+| Bijladen | uit | Laadt van het net als de accu te ver onder het minimale laadpercentage zakt |
+| Starten na daling | 3% | Zoveel onder het minimum begint het bijladen; het stopt op het minimum. Verhoog je het minimum ver boven de lading, dan begint het ook |
 | Bijlaadvermogen | 1000 W | |
 | Fasestroom | 16 A | Maximum op de fase van de batterij |
 | Zonder meting | 1000 W | Hoogste vermogen als de fasemeting wegvalt |
