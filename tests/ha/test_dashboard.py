@@ -10,6 +10,20 @@ BESTAND = Path(__file__).parents[2] / "dashboard/accupilot_dashboard.yaml"
 ENTITEIT = re.compile(r"\b(?:binary_sensor|sensor|number|select|switch|button)\.\w+")
 
 
+def entiteiten(deel):
+    """Elke entiteit op een kaart, van welke soort dan ook."""
+    if isinstance(deel, list):
+        return {e for d in deel for e in entiteiten(d)}
+    if not isinstance(deel, dict):
+        return set()
+    gevonden = entiteiten(list(deel.values()))
+    for sleutel in ("entity", "entity_id", "entities"):
+        waarde = deel.get(sleutel, [])
+        lijst = waarde if isinstance(waarde, list) else [waarde]
+        gevonden |= {e for e in lijst if isinstance(e, str)}
+    return gevonden
+
+
 async def test_dashboard(hass, entry):
     tekst = BESTAND.read_text()
     assert len(yaml.safe_load(tekst)["views"]) == 2
@@ -19,7 +33,8 @@ async def test_dashboard(hass, entry):
         if not e.disabled
     }
     gebruikt = set(ENTITEIT.findall(tekst)) - {"button.press"}
-    assert gebruikt - bestaat == set()
+    # Zo komt er ook geen tegel van je eigen huis mee naar GitHub.
+    assert (gebruikt | entiteiten(yaml.safe_load(tekst))) - bestaat == set()
     # Elke instelling moet via het dashboard te wijzigen zijn.
     bediening = {e for e in bestaat if e.startswith(("number.", "select.", "switch."))}
     assert bediening - gebruikt == set()
