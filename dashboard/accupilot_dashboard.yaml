@@ -96,6 +96,28 @@ views:
               - state
               - reden
           - type: tile
+            entity: sensor.accupilot_ingesteld_ontlaadvermogen
+            name: Ingesteld ontlaadvermogen
+            icon: mdi:arrow-up-bold
+            color: orange
+            grid_options:
+              columns: 12
+            visibility:
+              - condition: state
+                entity: sensor.accupilot_toestand
+                state: Ontladen
+          - type: tile
+            entity: sensor.accupilot_ingesteld_laadvermogen
+            name: Ingesteld laadvermogen
+            icon: mdi:arrow-down-bold
+            color: green
+            grid_options:
+              columns: 12
+            visibility:
+              - condition: state
+                entity: sensor.accupilot_toestand
+                state: Opladen
+          - type: tile
             entity: select.accupilot_modus
             name: Modus kiezen
             icon: mdi:tune-variant
@@ -303,6 +325,13 @@ views:
           - type: heading
             heading: Energie & rendement
             icon: mdi:transmission-tower
+            badges:
+              - type: entity
+                entity: sensor.accupilot_p1_vermogen
+                name: P1
+                icon: mdi:home
+                color: "#01a180"
+                show_state: true
           - type: tile
             entity: sensor.accupilot_p1_vermogen
             name: P1-vermogen
@@ -361,7 +390,14 @@ views:
             icon: mdi:percent
             color: green
             grid_options:
-              columns: 12
+              columns: 6
+          - type: tile
+            entity: sensor.accupilot_opslagmodus
+            name: Opslagmodus
+            icon: mdi:floppy
+            color: grey
+            grid_options:
+              columns: 6
           - type: heading
             heading: Techniek
             icon: mdi:cog-outline
@@ -401,13 +437,6 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.accupilot_opslagmodus
-            name: Opslagmodus
-            icon: mdi:floppy
-            color: grey
-            grid_options:
-              columns: 6
-          - type: tile
             entity: sensor.accupilot_flash_schrijfacties
             name: Naar Flash
             icon: mdi:floppy
@@ -426,6 +455,32 @@ views:
             name: Wifi
             icon: mdi:wifi
             color: grey
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.accupilot_max_laadvermogen
+            name: Max. laden
+            icon: mdi:battery-arrow-down
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.accupilot_max_ontlaadvermogen
+            name: Max. ontladen
+            icon: mdi:battery-arrow-up
+            color: orange
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.accupilot_minimaal_laadpercentage
+            name: Min %
+            color: red
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.accupilot_maximaal_laadpercentage
+            name: Max %
+            color: green
             grid_options:
               columns: 6
       - type: grid
@@ -460,6 +515,8 @@ views:
             heading_style: subtitle
           - type: custom:apexcharts-card
             graph_span: 15min
+            experimental:
+              color_threshold: true
             update_interval: 5sec
             stacked: true
             cache: false
@@ -502,6 +559,22 @@ views:
                 name: Batterij
                 type: area
                 color: "#01a180"
+                color_threshold:
+                  - {value: -2000, opacity: 0.5}
+                  - {value: -1750, opacity: 0.45}
+                  - {value: -1500, opacity: 0.4}
+                  - {value: -1250, opacity: 0.35}
+                  - {value: -1000, opacity: 0.3}
+                  - {value: -750, opacity: 0.25}
+                  - {value: -500, opacity: 0.15}
+                  - {value: 0, opacity: 0.1}
+                  - {value: 500, opacity: 0.15}
+                  - {value: 750, opacity: 0.25}
+                  - {value: 1000, opacity: 0.3}
+                  - {value: 1250, opacity: 0.35}
+                  - {value: 1500, opacity: 0.4}
+                  - {value: 1750, opacity: 0.45}
+                  - {value: 2000, opacity: 0.5}
                 opacity: 0.35
                 stroke_width: 2
                 yaxis_id: energie
