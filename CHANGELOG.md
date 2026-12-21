@@ -1,6 +1,6 @@
 # Wijzigingen
 
-## Nog niet uitgebracht
+## 0.2.4 (21 december 2026)
 
 - Accupilot heeft een eigen logo, ook te zien in Home Assistant.
 
