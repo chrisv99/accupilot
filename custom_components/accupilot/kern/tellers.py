@@ -80,9 +80,13 @@ class Tellers:
             self.bakken = [bak for bak in self.bakken if bak[0] > nu - DAG]
         bak = self.bakken[-1]
         bak[1] += laden
-        bak[2] += kwh(v.laden_dc, r.laden_dc)
+        # In rust gebruikt de batterij zelf een paar watt. Dat is geen ontlading
+        # en zou het rendement op een rustige dag flink drukken.
+        if laden:
+            bak[2] += kwh(v.laden_dc, r.laden_dc)
         bak[3] += ontladen
-        bak[4] += kwh(v.ontladen_dc, r.ontladen_dc)
+        if ontladen:
+            bak[4] += kwh(v.ontladen_dc, r.ontladen_dc)
 
     def _som(self, kolom: int) -> float:
         return sum(bak[kolom] for bak in self.bakken)

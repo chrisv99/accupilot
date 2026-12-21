@@ -437,20 +437,6 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: number.accupilot_max_ontlaadvermogen
-            name: Max. ontladen
-            icon: mdi:battery-arrow-up
-            color: orange
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: number.accupilot_max_laadvermogen
-            name: Max. laden
-            icon: mdi:battery-arrow-down
-            color: teal
-            grid_options:
-              columns: 6
-          - type: tile
             entity: number.accupilot_minimaal_laadpercentage
             name: Min %
             color: red

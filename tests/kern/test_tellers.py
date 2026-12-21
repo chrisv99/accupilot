@@ -84,6 +84,14 @@ def test_rendement():
     assert t.rendement_laden is None, "ouder dan 24 uur telt niet mee"
 
 
+def test_rustverbruik_telt_niet_mee_in_rendement():
+    t = Tellers()
+    loop(t, r(pack={"state": 2, "power": 5}), 20 * 3600)
+    assert t.rendement_ontladen is None
+    loop(t, r(ontladen=960, pack={"state": 2, "power": 1000}), 600, NU + 73_000)
+    assert t.rendement_ontladen == 96
+
+
 def test_onmogelijke_rte():
     assert Tellers(energie_import=1, energie_export=2).rte is None
 

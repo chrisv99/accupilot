@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.2.3 (21 december 2026)
+
+- *Rendement ontladen 24 uur* telt het eigen verbruik van de batterij in rust niet meer mee. Op dagen met weinig ontladen was het rendement daardoor veel te laag. Na het bijwerken duurt het hooguit 24 uur voordat de oude metingen eruit zijn.
+- Dashboard: *Max. laden* en *Max. ontladen* staan niet meer op de hoofdpagina, alleen nog bij de instellingen.
+
 ## 0.2.2 (20 december 2026)
 
 - De reden bij *Berekend vermogen*, bij *Opdracht* en in *Regeldetails* begint met een hoofdletter.
