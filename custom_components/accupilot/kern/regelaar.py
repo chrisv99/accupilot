@@ -289,18 +289,19 @@ class Regelaar:
                 inst.laden_stoppen_onder if laden else inst.ontladen_stoppen_onder,
                 inst.laden_stopvertraging if laden else inst.ontladen_stopvertraging,
             )
-            andersom = doel <= 0 and (ontladen_kan if laden else laden_kan)
-            if te_laag or andersom:
-                b.reden = (
-                    "er is vermogen voor de andere richting"
-                    if andersom
-                    else f"vermogen te laag ({max(0, int(doel))} W)"
-                )
+            # Op 0 W is hij meteen echt gestopt. Opnieuw beginnen kan dan alleen
+            # boven de startgrens, niet met een paar watt.
+            niets = int(doel) <= 0
+            if niets or te_laag:
+                if not niets:
+                    b.reden = f"vermogen te laag ({int(doel)} W)"
+                elif ontladen_kan if laden else laden_kan:
+                    b.reden = "er is vermogen voor de andere richting"
+                else:
+                    b.reden = "geen overschot" if laden else "geen vraag"
                 self._stop_nom(nu)
                 return 0
-            if doel <= 0:
-                b.reden = "geen overschot" if laden else "geen vraag"
-            self._nom_w = self._richting * max(0, int(doel))
+            self._nom_w = self._richting * int(doel)
             return self._nom_w
 
         if not meelezen and abs(r.vermogen) >= STIL:

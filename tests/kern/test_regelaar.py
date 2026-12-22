@@ -111,6 +111,33 @@ def test_na_stoppen_start_hij_pas_boven_de_startgrens():
     assert h.stappen(20).vermogen == 0
 
 
+@pytest.mark.parametrize(
+    ("begin", "weg", "te_weinig", "genoeg"),
+    [
+        (-1500, 27, -57, -401),  # de 7 W uit de praktijktest
+        (-1500, 27, -400, -401),
+        (1000, -20, 20, 151),
+        (1000, -20, 150, 151),
+    ],
+)
+def test_na_nul_watt_geldt_de_startgrens(begin, weg, te_weinig, genoeg):
+    h = Huis(vraag=begin)
+    h.stappen(3)
+    h.vraag = weg
+    h.stap()
+    assert h.vermogen == 0
+    assert "gestopt" in h.log[-1]
+    regels = len(h.log)
+    h.vraag = te_weinig
+    h.stappen(5)
+    assert h.vermogen == 0
+    assert len(h.log) == regels, "geen melding zonder echte start"
+    h.vraag = genoeg
+    h.stap()
+    assert h.vermogen * begin < 0
+    assert "gestart" in h.log[-1]
+
+
 def test_wissel_naar_andere_richting_wacht_niet_op_stopvertraging():
     h = Huis(vraag=1000, wisselvertraging=10)
     h.stappen(3)

@@ -106,7 +106,7 @@ Meldt de log dat de batterij commando's niet uitvoert, zet *Sturing* dan uit en 
 | Laden, stoppen onder | 200 W | 0 = doorregelen tot nul |
 | Ontladen, starten bij | 150 W | Begint boven zoveel verbruik |
 | Ontladen, stoppen onder | 100 W | 0 = doorregelen tot nul |
-| Stopvertraging | 60 s | Zo lang moet het vermogen te laag zijn |
+| Stopvertraging | 60 s | Zo lang moet het vermogen te laag zijn. Bij 0 W stopt hij meteen; daarna geldt weer de startgrens |
 | Marge bij laden | 50 W | Zoveel blijft er naar het net gaan |
 | Marge bij ontladen | 5 W | Zoveel ontlaadt hij extra |
 | Wisselvertraging | 60 s | Rust tussen laden en ontladen |

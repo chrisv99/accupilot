@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.2.6 (22 december 2026)
+
+- *Nul op de meter*: zakt het laden of ontladen naar 0 W, dan begint het pas weer boven de startgrens. Eerst ging het binnen de stopvertraging verder met soms maar een paar watt, met een melding als *Laden gestart met 7 W*.
+
 ## 0.2.5 (21 december 2026)
 
 - *Bijladen* hoort nu bij het minimale laadpercentage: het begint 3% onder het minimum (instelbaar met *Starten na daling*) en stopt op het minimum. Eerst stopte het 2% boven een vaste grens, waardoor de batterij kon blijven afwisselen tussen bijladen en ontladen. De instelling *Bijladen onder* vervalt.
