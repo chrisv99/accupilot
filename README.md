@@ -43,7 +43,7 @@ De entiteiten van de batterij maakt Accupilot zelf aan. Ze beginnen met `accupil
 2. Voeg `https://github.com/chrisv99/accupilot` toe als eigen repository in de Marketplace, categorie *Integratie*, en installeer *Accupilot*.
 3. Herstart Home Assistant.
 4. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen**, kies *Accupilot* en vul het IP-adres en de sensoren in.
-5. Maak een leeg dashboard en plak in de ruwe configuratie-editor de inhoud van [`accupilot_dashboard.yaml`](dashboard/accupilot_dashboard.yaml).
+5. Ververs de pagina, ga naar **Instellingen → Dashboards → Dashboard toevoegen** en kies onder *Community dashboards* **Accupilot**. Het werkt mee met elke nieuwe versie. Wil je het zelf aanpassen, plak dan [`dashboard.yaml`](custom_components/accupilot/dashboard.yaml) in een leeg dashboard.
 
 Na het installeren staat *Sturing* uit: er gaat niets naar de batterij tot jij dat aanzet. De [handleiding](docs/handleiding.md) beschrijft de instellingen en de eerste test.
 

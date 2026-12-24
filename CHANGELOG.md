@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.3.0b1 (24 december 2026)
+
+Testversie.
+
+- Het dashboard zit in de integratie: kies bij **Dashboard toevoegen** onder *Community dashboards* **Accupilot**. Het werkt mee met elke nieuwe versie.
+- Het dashboardbestand is verhuisd naar `custom_components/accupilot/dashboard.yaml`.
+
 ## 0.2.7 (24 december 2026)
 
 - Het dashboard heeft alleen nog **echarts-card** nodig; apexcharts-card is vervallen. De grafieken *Live* en *Hele dag* zijn omgezet, met de legenda onder de grafiek en zonder de dekking die meeliep met het vermogen.

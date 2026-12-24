@@ -48,9 +48,11 @@ IP-adres of sensoren later wijzigen: **Apparaten & diensten → Accupilot → �
 
 Nodig: [**echarts-card**](https://github.com/tvcsantos/echarts-card) 4 of nieuwer. Voeg die in de Marketplace toe als eigen repository, categorie *Dashboard*.
 
-1. **Instellingen → Dashboards → Dashboard toevoegen → Nieuw dashboard vanaf nul**.
-2. Open het dashboard en kies het potlood, daarna **⋮ → Ruwe configuratie-editor**.
-3. Vervang alles door de inhoud van [`dashboard/accupilot_dashboard.yaml`](../dashboard/accupilot_dashboard.yaml) en sla op.
+1. Ververs na het herstarten de pagina in je browser.
+2. Ga naar **Instellingen → Dashboards → Dashboard toevoegen** en kies onder *Community dashboards* **Accupilot**.
+3. Geef een titel en bevestig. Het dashboard werkt mee met elke nieuwe versie.
+
+Wil je het zelf aanpassen, maak dan een leeg dashboard, kies het potlood, daarna **⋮ → Ruwe configuratie-editor**, en plak de inhoud van [`dashboard.yaml`](../custom_components/accupilot/dashboard.yaml). Die kopie werkt niet vanzelf bij.
 
 Het tabblad *Overzicht* toont de batterij, de energie, de log en de grafieken. Op *Instellingen* pas je alles aan.
 

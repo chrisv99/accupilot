@@ -6,7 +6,7 @@ import re
 from homeassistant.helpers import entity_registry as er
 import yaml
 
-BESTAND = Path(__file__).parents[2] / "dashboard/accupilot_dashboard.yaml"
+BESTAND = Path(__file__).parents[2] / "custom_components/accupilot/dashboard.yaml"
 ENTITEIT = re.compile(r"\b(?:binary_sensor|sensor|number|select|switch|button)\.\w+")
 
 

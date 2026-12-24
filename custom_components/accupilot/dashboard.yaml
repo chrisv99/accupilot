@@ -1,6 +1,6 @@
 # Dashboard bij Accupilot
-# Instellingen > Dashboards > Dashboard toevoegen > Nieuw dashboard vanaf nul.
-# Open het, kies potlood > ⋮ > Ruwe configuratie-editor en plak dit bestand.
+# Kies het bij Dashboard toevoegen > Community dashboards; dan werkt het mee.
+# Zelf aanpassen: maak een leeg dashboard en plak dit in de ruwe configuratie-editor.
 # Nodig: echarts-card (4 of nieuwer).
 title: Accupilot
 views:

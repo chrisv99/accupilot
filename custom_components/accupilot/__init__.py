@@ -23,6 +23,7 @@ import voluptuous as vol
 from .const import DOMAIN, PLATFORMS
 from .coordinator import ZendureConfigEntry, ZendureCoordinator
 from .kern.model import Modus, Opdracht
+from .meegeleverd import async_registreer_opdracht, async_registreer_script
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -101,6 +102,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         ),
         supports_response=SupportsResponse.ONLY,
     )
+    async_registreer_opdracht(hass)
+    await async_registreer_script(hass)
     return True
 
 

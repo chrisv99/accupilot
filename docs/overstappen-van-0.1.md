@@ -9,7 +9,7 @@ Versie 0.2 heeft een nieuwe naam: Accupilot. Home Assistant ziet dat als een and
 5. Voeg `https://github.com/chrisv99/accupilot` toe als eigen repository, categorie *Integratie*, en installeer *Accupilot*.
 6. Herstart Home Assistant en voeg *Accupilot* toe, met dezelfde sensoren. Vul als beginstand de tellers in van je huidige pakket.
 7. Zet je instellingen terug op het tabblad *Instellingen* van het dashboard.
-8. Vervang je dashboard door [de nieuwe dashboardcode](../dashboard/accupilot_dashboard.yaml).
+8. Vervang je dashboard door [de nieuwe dashboardcode](../custom_components/accupilot/dashboard.yaml).
 9. Pas automatiseringen en templates aan: `zendure_integratie` wordt overal `accupilot`.
 
 De geschiedenis van de oude entiteiten blijft onder de oude namen bewaard, maar loopt niet door.

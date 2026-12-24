@@ -1,7 +1,7 @@
 {
   "domain": "accupilot",
   "name": "Accupilot",
-  "after_dependencies": ["logbook"],
+  "after_dependencies": ["frontend", "http", "logbook", "websocket_api"],
   "codeowners": ["@chrisv99"],
   "config_flow": true,
   "documentation": "https://github.com/chrisv99/accupilot",
@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/chrisv99/accupilot/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.2.7"
+  "version": "0.3.0b1"
 }
