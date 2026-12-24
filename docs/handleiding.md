@@ -46,7 +46,7 @@ IP-adres of sensoren later wijzigen: **Apparaten & diensten → Accupilot → �
 
 ## 3. Dashboard toevoegen
 
-Nodig uit de Marketplace: **echarts-card** (4 of nieuwer) en **apexcharts-card**.
+Nodig: [**echarts-card**](https://github.com/tvcsantos/echarts-card) 4 of nieuwer. Voeg die in de Marketplace toe als eigen repository, categorie *Dashboard*.
 
 1. **Instellingen → Dashboards → Dashboard toevoegen → Nieuw dashboard vanaf nul**.
 2. Open het dashboard en kies het potlood, daarna **⋮ → Ruwe configuratie-editor**.

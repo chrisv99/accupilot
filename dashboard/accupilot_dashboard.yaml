@@ -1,7 +1,7 @@
 # Dashboard bij Accupilot
 # Instellingen > Dashboards > Dashboard toevoegen > Nieuw dashboard vanaf nul.
 # Open het, kies potlood > ⋮ > Ruwe configuratie-editor en plak dit bestand.
-# Nodig: echarts-card (4 of nieuwer) en apexcharts-card.
+# Nodig: echarts-card (4 of nieuwer).
 title: Accupilot
 views:
   - title: Overzicht
@@ -222,104 +222,6 @@ views:
             color: purple
             grid_options:
               columns: 6
-          - type: custom:echarts-card
-            section_mode: true
-            layout: classic
-            modern_tooltip:
-              enabled: false
-            graph_span: 7d
-            update_interval: 5min
-            height: 240
-            grid_options:
-              columns: 12
-              rows: 6
-            header:
-              show: true
-              title: Laadpercentage (7 dagen)
-              show_states: false
-              colorize_states: false
-            now:
-              show: false
-            yaxis:
-              - id: p
-                decimals: 0
-            echarts_config:
-              animationDurationUpdate: 600
-              grid:
-                top: 28
-                bottom: 40
-                left: 56
-                right: 32
-                containLabel: false
-                outerBoundsMode: none
-              legend:
-                show: false
-              tooltip:
-                trigger: axis
-                backgroundColor: rgba(30,30,30,0.92)
-                borderWidth: 0
-                textStyle:
-                  color: "#e8e8e8"
-                formatter: >-
-                  [[[ return ps=>{const d=new Date(ps[0].value[0]);const
-                  t=d.toLocaleDateString("nl-NL",{weekday:"short"})+"
-                  "+d.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});return
-                  t+"<br/>Laadpercentage: <b>"+Math.round(ps[0].value[1])+" %</b>";};
-                  ]]]
-              xAxis:
-                axisLine:
-                  lineStyle:
-                    color: rgba(128,128,128,0.35)
-                axisLabel:
-                  color: "#9e9e9e"
-                  fontSize: 11
-                  margin: 14
-                splitLine:
-                  show: false
-              yAxis:
-                - type: value
-                  min: 0
-                  max: 100
-                  interval: 25
-                  axisLabel:
-                    color: "#9e9e9e"
-                    fontSize: 11
-                    formatter: "{value}%"
-                    margin: 14
-                  splitLine:
-                    lineStyle:
-                      color: rgba(128,128,128,0.2)
-            series:
-              - entity: sensor.accupilot_laadpercentage
-                name: Laadpercentage
-                type: line
-                yaxis_id: p
-                show:
-                  legend_value: false
-                  in_legend: false
-                group_by:
-                  func: avg
-                  duration: 30min
-                echarts_config:
-                  smooth: 0.6
-                  showSymbol: false
-                  lineStyle:
-                    width: 2
-                    color: "#5DCAA5"
-                  itemStyle:
-                    color: "#5DCAA5"
-                  areaStyle:
-                    color:
-                      type: linear
-                      x: 0
-                      "y": 0
-                      x2: 0
-                      y2: 1
-                      colorStops:
-                        - offset: 0
-                          color: rgba(93,202,165,0.55)
-                        - offset: 1
-                          color: rgba(93,202,165,0.05)
       - type: grid
         cards:
           - type: heading
@@ -485,44 +387,19 @@ views:
             heading: Live (15 minuten)
             icon: mdi:pulse
             heading_style: subtitle
-          - type: custom:apexcharts-card
+          - type: custom:echarts-card
+            layout: classic
             graph_span: 15min
-            experimental:
-              color_threshold: true
             update_interval: 5sec
-            stacked: true
             cache: false
+            height: 190
             grid_options:
               columns: full
               rows: auto
             header:
               show: false
-            apex_config:
-              chart:
-                height: 150px
-              grid:
-                show: true
-                strokeDashArray: 0
-                borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
-              legend:
-                show: true
-                position: top
-                horizontalAlign: left
-              markers:
-                size: 0
-                hover:
-                  size: 0
-              tooltip:
-                x:
-                  show: false
-                  format: "HH:mm:ss"
-              xaxis:
-                axisTicks:
-                  show: false
-                labels:
-                  show: false
-                  style:
-                    colors: grey
+            now:
+              show: false
             yaxis:
               - id: energie
                 decimals: 0
@@ -531,31 +408,12 @@ views:
                 name: Batterij
                 type: area
                 color: "#01a180"
-                color_threshold:
-                  - {value: -2000, opacity: 0.5}
-                  - {value: -1750, opacity: 0.45}
-                  - {value: -1500, opacity: 0.4}
-                  - {value: -1250, opacity: 0.35}
-                  - {value: -1000, opacity: 0.3}
-                  - {value: -750, opacity: 0.25}
-                  - {value: -500, opacity: 0.15}
-                  - {value: 0, opacity: 0.1}
-                  - {value: 500, opacity: 0.15}
-                  - {value: 750, opacity: 0.25}
-                  - {value: 1000, opacity: 0.3}
-                  - {value: 1250, opacity: 0.35}
-                  - {value: 1500, opacity: 0.4}
-                  - {value: 1750, opacity: 0.45}
-                  - {value: 2000, opacity: 0.5}
                 opacity: 0.35
                 stroke_width: 2
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
-                show:
-                  in_header: false
-                  in_legend: true
-                transform: "return -x;"
+                transform: return 0 - x;
                 group_by:
                   func: avg
                   duration: 5sec
@@ -568,9 +426,6 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
-                show:
-                  in_header: false
-                  in_legend: true
                 group_by:
                   func: avg
                   duration: 5sec
@@ -578,43 +433,20 @@ views:
             heading: Hele dag
             icon: mdi:calendar-today
             heading_style: subtitle
-          - type: custom:apexcharts-card
+          - type: custom:echarts-card
+            layout: classic
             graph_span: 1d
             span:
               start: day
             update_interval: 5min
-            stacked: true
+            height: 340
             grid_options:
               columns: full
               rows: auto
             header:
               show: false
-            apex_config:
-              chart:
-                height: 300px
-              grid:
-                show: true
-                strokeDashArray: 0
-                borderColor: color-mix(in srgb, var(--divider-color) 50%, transparent)
-              legend:
-                show: true
-                position: top
-                horizontalAlign: left
-              markers:
-                size: 0
-                hover:
-                  size: 0
-              tooltip:
-                x:
-                  show: false
-                  format: "HH:mm"
-              xaxis:
-                axisTicks:
-                  show: false
-                labels:
-                  show: true
-                  style:
-                    colors: grey
+            now:
+              show: false
             yaxis:
               - id: energie
                 decimals: 0
@@ -633,10 +465,7 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
-                show:
-                  in_header: false
-                  in_legend: true
-                transform: "return -x;"
+                transform: return 0 - x;
                 statistics:
                   type: mean
                   period: 5minute
@@ -650,9 +479,6 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
-                show:
-                  in_header: false
-                  in_legend: true
                 statistics:
                   type: mean
                   period: 5minute
@@ -666,14 +492,46 @@ views:
                 yaxis_id: procent
                 float_precision: 0
                 extend_to: now
-                show:
-                  in_header: false
-                  in_legend: true
                 curve: smooth
                 statistics:
                   type: max
                   period: 5minute
                   align: start
+          - type: heading
+            heading: Laadpercentage (7 dagen)
+            icon: mdi:battery-high
+            heading_style: subtitle
+          - type: custom:echarts-card
+            layout: classic
+            graph_span: 7d
+            update_interval: 5min
+            height: 190
+            grid_options:
+              columns: full
+              rows: auto
+            header:
+              show: false
+            now:
+              show: false
+            yaxis:
+              - id: procent
+                decimals: 0
+                min: 0
+                max: 100
+            series:
+              - entity: sensor.accupilot_laadpercentage
+                name: Laadpercentage
+                type: area
+                color: "#5DCAA5"
+                opacity: 0.35
+                stroke_width: 2
+                yaxis_id: procent
+                float_precision: 0
+                extend_to: now
+                curve: smooth
+                group_by:
+                  func: avg
+                  duration: 30min
   - title: Instellingen
     path: instellingen
     icon: mdi:cog

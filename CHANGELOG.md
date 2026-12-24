@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.2.7 (24 december 2026)
+
+- Het dashboard heeft alleen nog **echarts-card** nodig; apexcharts-card is vervallen. De grafieken *Live* en *Hele dag* zijn omgezet, met de legenda onder de grafiek en zonder de dekking die meeliep met het vermogen.
+- *Laadpercentage (7 dagen)* staat onderaan het dashboard, over de volle breedte en in dezelfde stijl als de andere grafieken.
+- Je dashboard in Home Assistant werkt niet vanzelf bij. Wil je de nieuwe grafieken, neem ze dan over uit [`accupilot_dashboard.yaml`](dashboard/accupilot_dashboard.yaml).
+- Het logo heeft turkooise tekst en is nu ook op een donkere achtergrond leesbaar.
+- De README is herschreven: eerst installeren, met de eisen aan de sensoren, daarna de functies, externe aansturing, veiligheidsfuncties en schermafbeeldingen.
+
 ## 0.2.6 (22 december 2026)
 
 - *Nul op de meter*: zakt het laden of ontladen naar 0 W, dan begint het pas weer boven de startgrens. Eerst ging het binnen de stopvertraging verder met soms maar een paar watt, met een melding als *Laden gestart met 7 W*.
