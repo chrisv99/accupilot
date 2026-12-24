@@ -43,7 +43,17 @@ De entiteiten van de batterij maakt Accupilot zelf aan. Ze beginnen met `accupil
 2. Voeg `https://github.com/chrisv99/accupilot` toe als eigen repository in de Marketplace, categorie *Integratie*, en installeer *Accupilot*.
 3. Herstart Home Assistant.
 4. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen**, kies *Accupilot* en vul het IP-adres en de sensoren in.
-5. Ververs de pagina, ga naar **Instellingen → Dashboards → Dashboard toevoegen** en kies onder *Community dashboards* **Accupilot**. Het werkt mee met elke nieuwe versie. Wil je het zelf aanpassen, plak dan [`dashboard.yaml`](custom_components/accupilot/dashboard.yaml) in een leeg dashboard.
+5. Voeg het dashboard toe, zie hieronder.
+
+### Dashboard toevoegen
+
+Het dashboard zit in de integratie, je hoeft niets te kopiëren.
+
+1. Ververs na het herstarten de pagina in je browser.
+2. Ga naar **Instellingen → Dashboards → Dashboard toevoegen**.
+3. Kies onder *Community-dashboards* **Accupilot**, geef een titel en bevestig.
+
+Het dashboard werkt mee met elke nieuwe versie. Wil je het zelf aanpassen, zie de [handleiding](docs/handleiding.md#3-dashboard-toevoegen).
 
 Na het installeren staat *Sturing* uit: er gaat niets naar de batterij tot jij dat aanzet. De [handleiding](docs/handleiding.md) beschrijft de instellingen en de eerste test.
 
@@ -129,7 +139,7 @@ De fasebewaking is een hulpmiddel en vervangt geen zekering of goed aangelegde g
 
 ## Schermen
 
-Het dashboard wordt meegeleverd. Kleuren en achtergrond hangen af van je thema.
+Het dashboard zit in de integratie. Kleuren en achtergrond hangen af van je thema.
 
 **Overzicht:** bediening, energie en rendement, en het log.
 
