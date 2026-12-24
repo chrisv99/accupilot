@@ -413,6 +413,7 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
+                fill_raw: last
                 transform: return 0 - x;
                 group_by:
                   func: avg
@@ -426,6 +427,7 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
+                fill_raw: last
                 group_by:
                   func: avg
                   duration: 5sec
@@ -465,6 +467,7 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
+                fill_raw: last
                 transform: return 0 - x;
                 statistics:
                   type: mean
@@ -479,6 +482,7 @@ views:
                 yaxis_id: energie
                 float_precision: 0
                 extend_to: now
+                fill_raw: last
                 statistics:
                   type: mean
                   period: 5minute
@@ -492,6 +496,7 @@ views:
                 yaxis_id: procent
                 float_precision: 0
                 extend_to: now
+                fill_raw: last
                 curve: smooth
                 statistics:
                   type: max
@@ -528,6 +533,7 @@ views:
                 yaxis_id: procent
                 float_precision: 0
                 extend_to: now
+                fill_raw: last
                 curve: smooth
                 group_by:
                   func: avg

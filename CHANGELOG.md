@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.3.1 (24 december 2026)
+
+- De grafieken lopen door als er even geen data is: ze tonen dan de laatst bekende waarde
+
 ## 0.3.0 (24 december 2026)
 
 - Het dashboard zit in de integratie: kies bij **Dashboard toevoegen** onder *Community-dashboards* **Accupilot**. Het werkt mee met elke nieuwe versie.
