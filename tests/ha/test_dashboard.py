@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.template import Template
 import yaml
 
 BESTAND = Path(__file__).parents[2] / "custom_components/accupilot/dashboard.yaml"
@@ -38,3 +39,24 @@ async def test_dashboard(hass, entry):
     # Elke instelling moet via het dashboard te wijzigen zijn.
     bediening = {e for e in bestaat if e.startswith(("number.", "select.", "switch."))}
     assert bediening - gebruikt == set()
+
+
+async def test_teksten(hass, entry):
+    """Elke tekstkaart laat zich uitrekenen."""
+
+    def kaarten(deel):
+        if isinstance(deel, dict):
+            yield deel
+            deel = list(deel.values())
+        if isinstance(deel, list):
+            for d in deel:
+                yield from kaarten(d)
+
+    teksten = [
+        k["content"]
+        for k in kaarten(yaml.safe_load(BESTAND.read_text()))
+        if k.get("type") == "markdown"
+    ]
+    assert teksten
+    for tekst in teksten:
+        Template(tekst, hass).async_render(parse_result=False)
