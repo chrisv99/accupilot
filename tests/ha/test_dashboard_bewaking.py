@@ -104,3 +104,34 @@ def test_strategie_hoort_bij_de_integratie():
     assert 'type: "accupilot/dashboard"' in SCRIPT
     assert 'type: "accupilot",' in SCRIPT
     assert 'strategyType: "dashboard"' in SCRIPT
+
+
+def _zichtbaar(regel, staat):
+    """Reken een zichtbaarheidsregel na zoals Home Assistant dat doet."""
+    if regel["condition"] == "or":
+        return any(_zichtbaar(r, staat) for r in regel["conditions"])
+    if regel["condition"] == "state":
+        return staat in regel["state"]
+    assert regel["condition"] == "numeric_state"
+    try:
+        getal = float(staat)
+    except ValueError:
+        return False
+    return regel.get("above", -1e9) < getal < regel.get("below", 1e9)
+
+
+@pytest.mark.parametrize(
+    ("staat", "kleur"),
+    [("0", "grey"), ("21", "grey"), ("22", "red"), ("40", "red"), ("unknown", "grey")],
+)
+def test_kalibratie_wordt_rood_vanaf_22_dagen(staat, kleur):
+    tegels = [
+        d
+        for d in delen(DASHBOARD)
+        if d.get("type") == "tile"
+        and d["entity"] == "sensor.accupilot_laatste_kalibratie_dagen"
+    ]
+    zichtbaar = [
+        t["color"] for t in tegels if all(_zichtbaar(r, staat) for r in t["visibility"])
+    ]
+    assert zichtbaar == [kleur]

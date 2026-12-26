@@ -357,6 +357,28 @@ views:
             color: grey
             grid_options:
               columns: 6
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.accupilot_laatste_kalibratie_dagen
+                    below: 22
+                  - condition: state
+                    entity: sensor.accupilot_laatste_kalibratie_dagen
+                    state:
+                      - unknown
+                      - unavailable
+          - type: tile
+            entity: sensor.accupilot_laatste_kalibratie_dagen
+            name: Sinds kalibratie
+            icon: mdi:battery-sync
+            color: red
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: numeric_state
+                entity: sensor.accupilot_laatste_kalibratie_dagen
+                above: 21
       - type: grid
         cards:
           - type: heading

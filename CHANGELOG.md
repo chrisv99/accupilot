@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.3.3 (26 december 2026)
+
+- Dashboard: het pictogram van *Sinds kalibratie* wordt rood vanaf 22 dagen
+
 ## 0.3.2 (26 december 2026)
 
 - Tijdens het kalibreren meldt de log geen start of stop meer die alleen berekend is en niet gestuurd
