@@ -1,6 +1,7 @@
 """De integratie in Home Assistant, van schakelaar tot commando."""
 
 from datetime import timedelta
+import time
 
 from homeassistant.components.logbook import EVENT_LOGBOOK_ENTRY
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
@@ -495,3 +496,93 @@ async def test_oude_bijlaadgrens_wordt_opgeruimd(hass, entry, staat):
     await hass.async_block_till_done()
     assert register.async_get(oud.entity_id) is None
     assert staat("number.bijladen_daling") == "3"
+
+
+async def _herstart_met_opdracht(hass, entry, doe, sturing=True):
+    hass.states.async_set("sensor.p1", "800", {"unit_of_measurement": "W"})
+    if sturing:
+        await doe("switch.turn_on", "sturing")
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    await opdracht(doe, modus="Alleen laden")
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+
+
+async def _p1(hass, freezer, watt, keer=1):
+    """Een paar regelstappen verder, elke keer met een verse P1-meting."""
+    for _ in range(keer):
+        freezer.tick(3)
+        hass.states.async_set(
+            "sensor.p1", str(watt), {"unit_of_measurement": "W"}, force_update=True
+        )
+        await tik(hass, freezer)
+
+
+async def test_na_herstart_eerst_stil_wachten_op_opdracht(
+    hass, entry, batterij, staat, doe, freezer
+):
+    await _herstart_met_opdracht(hass, entry, doe)
+    batterij.geschreven.clear()
+    await _p1(hass, freezer, 800, 3)
+    assert staat("sensor.berekend_vermogen") == "0"
+    attr = hass.states.get(f"sensor.{DOMAIN}_berekend_vermogen").attributes
+    assert attr["reden"] == "Wacht op een opdracht na de herstart"
+    await opdracht(doe, modus="Alleen laden")
+    await _p1(hass, freezer, 800, 12)
+    assert staat("sensor.opdracht") == "Alleen laden"
+    assert staat("sensor.berekend_vermogen") == "0"
+    assert not batterij.geschreven  # blijft in Flash, ook geen relaiswissel
+    assert staat("switch.externe_opdrachten") == "on"
+
+
+async def test_na_herstart_geen_opdracht_dan_eigen_modus(
+    hass, entry, staat, doe, freezer, log
+):
+    await _herstart_met_opdracht(hass, entry, doe)
+    begin = time.time()
+    while entry.runtime_data.wacht_op_opdracht:
+        assert staat("sensor.berekend_vermogen") == "0"
+        await _p1(hass, freezer, 800)
+        assert time.time() - begin < 90
+    assert time.time() - begin >= 55
+    await _p1(hass, freezer, 800, 2)
+    assert int(staat("sensor.berekend_vermogen")) < 0
+    assert "⌛ Geen opdracht gekregen, modus Nul op de meter geldt" in log()
+
+
+async def test_log_noemt_de_echte_modus(hass, entry, staat, doe, freezer, log):
+    await doe("switch.turn_on", "sturing")
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    await _p1(hass, freezer, 800, 2)
+    assert int(staat("sensor.berekend_vermogen")) < 0
+    await opdracht(doe, modus="Alleen laden")
+    assert "⏹️ Ontladen gestopt: modus Alleen laden" in log()
+
+
+async def test_zonder_opdracht_niet_wachten_na_herstart(hass, entry, staat, doe):
+    await doe("select.select_option", "modus", option="Nul op de meter")
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert not entry.runtime_data.wacht_op_opdracht
+
+
+async def test_tweede_herstart_tijdens_wachten_wacht_opnieuw(hass, entry, doe):
+    await _herstart_met_opdracht(hass, entry, doe)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.runtime_data.wacht_op_opdracht
+
+
+@pytest.mark.parametrize("hoe", ["modus", "schakelaar", "stop"])
+async def test_zelf_ingrijpen_stopt_het_wachten(hass, entry, staat, doe, hoe):
+    await _herstart_met_opdracht(hass, entry, doe)
+    if hoe == "modus":
+        await doe("select.select_option", "modus", option="Snel laden")
+        assert int(staat("sensor.berekend_vermogen")) > 0
+    elif hoe == "schakelaar":
+        await doe("switch.turn_off", "externe_opdrachten")
+    else:
+        await doe("accupilot.stop_opdracht")
+    assert not entry.runtime_data.wacht_op_opdracht
+    uit = "on" if hoe == "stop" else "off"
+    assert staat("switch.externe_opdrachten") == uit

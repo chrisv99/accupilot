@@ -147,7 +147,9 @@ data:
   reden: goedkoop kwartier
 ```
 
-Na de duur gaat de batterij vanzelf terug naar de gekozen modus, ook als de automatisering is vastgelopen. Na een herstart is de opdracht ook weg.
+Na de duur gaat de batterij vanzelf terug naar de gekozen modus, ook als de automatisering is vastgelopen.
+
+**Na een herstart** is de opdracht weg. Liep er een, dan staat de batterij hooguit 60 seconden stil tot er een nieuwe komt. Komt die niet, dan geldt de gekozen modus.
 
 **Zelf ingrijpen:** zet *Externe opdrachten* uit. Een lopende opdracht stopt dan meteen en nieuwe worden genegeerd, ook na een herstart. De gekozen modus geldt. Kies je zelf een modus terwijl er een opdracht loopt, dan gaat deze schakelaar vanzelf uit. Zet hem zelf weer aan als opdrachten weer mogen. Zet de modus eerst terug op *Nul op de meter*: daar valt de batterij op terug als een opdracht afloopt.
 

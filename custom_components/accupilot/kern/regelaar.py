@@ -190,6 +190,7 @@ class Regelaar:
                 mag_laden and modus != Modus.ALLEEN_ONTLADEN,
                 mag_ontladen and modus != Modus.ALLEEN_LADEN,
                 meelezen,
+                "nul op de meter" if modus == Modus.NOM else f"modus {modus}",
             )
         if modus == Modus.HANDMATIG:
             return self._handmatige_wens(b, nu, opdracht, inst)
@@ -256,8 +257,9 @@ class Regelaar:
         mag_laden: bool,
         mag_ontladen: bool,
         meelezen: bool,
+        reden: str,
     ) -> int:
-        b.reden = "nul op de meter"
+        b.reden = reden
         if (self._richting == LADEN and not mag_laden) or (
             self._richting == ONTLADEN and not mag_ontladen
         ):

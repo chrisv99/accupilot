@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.3.4 (26 december 2026)
+
+- Liep er voor een herstart een opdracht, dan wacht de batterij daarna hooguit 60 seconden stil op een nieuwe. Zo volgt hij niet eerst kort de gekozen modus
+- De log noemt bij *Alleen laden* en *Alleen ontladen* de echte modus als reden, niet meer nul op de meter
+
 ## 0.3.3 (26 december 2026)
 
 - Dashboard: het pictogram van *Sinds kalibratie* wordt rood vanaf 22 dagen
