@@ -41,6 +41,7 @@ class Regelaar:
     def reset(self) -> None:
         """Begin opnieuw, bijvoorbeeld na het aanzetten van de sturing."""
         self._kalibreerde = False
+        self._gemeld_w = 0  # laatste vermogen waarvan start of stop in de log staat
         self._richting = STILSTAND  # richting van nul op de meter
         self._vorige_richting = STILSTAND
         self._gestopt: float | None = None
@@ -119,9 +120,12 @@ class Regelaar:
         w = self._maximum(r, w, opdracht.modus, inst)
         w = self._fasegrens(b, nu, r, w, inst, fase)
 
-        oud = self._laatste_w
         self._laatste_w = b.vermogen = w
-        if _teken(w) != _teken(oud):
+        # Tijdens het kalibreren is w alleen berekend: niet als actie melden.
+        # Stuurt Accupilot daarna weer, dan komt de start alsnog in de log.
+        oud = self._gemeld_w
+        self._gemeld_w = 0 if r.kalibreren else w
+        if not r.kalibreren and _teken(w) != _teken(oud):
             b.gebeurtenissen.append(
                 {
                     LADEN: f"🔋 Laden gestart met {w} W",

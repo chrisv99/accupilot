@@ -720,6 +720,18 @@ def test_tijdens_kalibreren_geen_commandos():
     assert "🔧 Batterij kalibreert, Accupilot stuurt niets" in h.log
 
 
+def test_kalibreren_meldt_geen_berekende_start():
+    h = Huis(Modus.HANDMATIG, handmatig_vermogen=0)
+    h.velden["socStatus"] = 1
+    h.stap()
+    h.inst.handmatig_vermogen = -600
+    h.stappen(5)
+    assert not [x for x in h.log if "gestart" in x or "gestopt" in x]
+    h.velden["socStatus"] = 0
+    h.stap()
+    assert len([x for x in h.log if "Ontladen gestart met 600 W" in x]) == 1
+
+
 def test_na_kalibreren_stuurt_hij_weer():
     h = Huis(Modus.HANDMATIG, handmatig_vermogen=800)
     h.velden["socStatus"] = 1

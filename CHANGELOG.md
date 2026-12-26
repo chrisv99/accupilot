@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.3.2 (26 december 2026)
+
+- Tijdens het kalibreren meldt de log geen start of stop meer die alleen berekend is en niet gestuurd
+
 ## 0.3.1 (24 december 2026)
 
 - De grafieken lopen door als er even geen data is: ze tonen dan de laatst bekende waarde
