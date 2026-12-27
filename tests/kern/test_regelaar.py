@@ -468,6 +468,23 @@ def test_bijna_volle_batterij_geeft_geen_fasemelding():
     assert sum("Fase zit vol" in x for x in h.log) == 1
 
 
+def test_wachten_op_een_fasemeting_is_geen_volle_fase():
+    """27 december 20:59, na een herstart: 540 W terwijl de fase leeg was."""
+    h = fasehuis(Modus.SNEL_LADEN, rest=0, snel_laadvermogen=500)
+    h.stap()
+    h.inst.snel_laadvermogen = 4000
+    h.fase_levend = False  # nog geen meting sinds het laatste commando
+    b = h.stap()
+    assert b.vermogen == 500, "zonder nieuwe meting niet verhogen"
+    assert not b.fase_voorzorg
+    assert "fase" not in b.reden
+    h.fase_levend = True
+    assert h.stap().vermogen == 700
+    h.stappen(20)
+    assert h.vermogen == 4000
+    assert not any("ase" in x for x in h.log)
+
+
 def test_fasemelding_knippert_niet_rond_de_marge():
     h = fasehuis(Modus.SNEL_LADEN, rest=2000)
     h.stappen(3)

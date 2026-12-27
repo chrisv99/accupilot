@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.3.6 (27 december 2026)
+
+- *Fase zit vol* komt niet meer in de log als Accupilot alleen wacht op een nieuwe fasemeting, bijvoorbeeld vlak na een herstart. De bewaking zelf is niet veranderd
+
 ## 0.3.5 (27 december 2026)
 
 - *Fase zit vol* komt alleen nog in de log als de fase de batterij echt afremt. Neemt een bijna volle batterij zelf al minder op, dan blijft de melding weg. De bewaking zelf is niet veranderd

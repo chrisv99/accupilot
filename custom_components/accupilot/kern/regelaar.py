@@ -398,6 +398,9 @@ class Regelaar:
         begrensd = remt = False
         weg = fase is not None and self._weg(nu, fase.stroom, inst)
         nieuw = w
+        # Past het volgens de meting echt niet? Wachten op een nieuwe meting en
+        # stap voor stap verhogen begrenzen ook, maar dan zit de fase niet vol.
+        vol = False
         if fase is not None and w:
             stroom = fase.stroom
             huidig = r.vermogen if w > 0 else -r.vermogen
@@ -406,6 +409,7 @@ class Regelaar:
                 ruimte = inst.veilig_vermogen
             elif stroom.waarde is None:
                 ruimte = abs(vorig) or inst.veilig_vermogen
+                vol = "fase" in self._actief
             else:
                 oud = False
                 if self._commando_tijd is not None:
@@ -417,6 +421,7 @@ class Regelaar:
                         huidig = min(huidig, toen)
                 over = inst.max_fasestroom - _teken(w) * stroom.waarde
                 ruimte = max(0, huidig + over * fase.spanning)
+                vol = ruimte < abs(w) or (oud and "fase" in self._actief)
                 if oud:
                     ruimte = min(ruimte, abs(vorig) or inst.veilig_vermogen)
                 if self._fase_begrensd and vorig:
@@ -428,8 +433,9 @@ class Regelaar:
                     nieuw = 0
                 gemeten = r.vermogen if w > 0 else -r.vermogen
                 marge = FASE_REMT_NOG if "fase" in self._actief else FASE_REMT
-                remt = weg or gemeten < STIL or gemeten >= abs(nieuw) - marge
-                b.fase_voorzorg = not remt
+                remt = gemeten < STIL or gemeten >= abs(nieuw) - marge
+                b.fase_voorzorg = not weg and not remt
+                remt = weg or (vol and remt)
                 if remt:
                     b.reden += ", begrensd door de fase"
         if weg:
