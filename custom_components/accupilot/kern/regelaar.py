@@ -21,6 +21,9 @@ from .model import (
 STIL = 30  # W; daaronder geldt de batterij als stilstaand
 STARTFACTOR = 0.75  # eerste stap van nul op de meter, tegen doorschieten
 FASE_STIJGING = 200  # W per stap waarmee een begrensd vermogen terugkomt
+# Blijft de batterij verder dan dit onder de grens (bijvoorbeeld bijna vol), dan
+# remt de fase niet echt. De tweede waarde geldt als de melding er al staat.
+FASE_REMT, FASE_REMT_NOG = 300, 600  # W
 INREGELEN = 2  # s die de batterij nodig heeft om een commando uit te voeren
 FLASH_WACHT = 60  # s tussen twee pogingen om naar Flash te gaan
 BEVESTIGEN_NA = 3  # zoveel keer niet uitgevoerd = probleem
@@ -392,7 +395,7 @@ class Regelaar:
         inst: Instellingen,
         fase: Fase | None,
     ) -> int:
-        begrensd = False
+        begrensd = remt = False
         weg = fase is not None and self._weg(nu, fase.stroom, inst)
         nieuw = w
         if fase is not None and w:
@@ -423,7 +426,12 @@ class Regelaar:
                 nieuw = _teken(w) * (int(ruimte) // 10 * 10)
                 if abs(nieuw) < STIL:
                     nieuw = 0
-                b.reden += ", begrensd door de fase"
+                gemeten = r.vermogen if w > 0 else -r.vermogen
+                marge = FASE_REMT_NOG if "fase" in self._actief else FASE_REMT
+                remt = weg or gemeten < STIL or gemeten >= abs(nieuw) - marge
+                b.fase_voorzorg = not remt
+                if remt:
+                    b.reden += ", begrensd door de fase"
         if weg:
             b.problemen.append("Fasemeting ontbreekt of staat stil")
         self._meld(
@@ -439,7 +447,7 @@ class Regelaar:
             b,
             "fase",
             f"⚠️ Fase zit vol, vermogen begrensd op {abs(nieuw)} W"
-            if begrensd and not weg
+            if remt and not weg
             else None,
             "Weer genoeg ruimte op de fase" if w and not weg else None,
         )

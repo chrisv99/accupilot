@@ -449,6 +449,34 @@ def test_fase_wordt_tijdens_laden_te_vol_en_komt_rustig_terug():
     assert sum("Weer genoeg ruimte" in x for x in h.log) == 1
 
 
+def test_bijna_volle_batterij_geeft_geen_fasemelding():
+    """27 december 06:13: 4000 W gevraagd, de batterij nam zelf 1750 W."""
+    h = fasehuis(Modus.SNEL_LADEN, rest=0)
+    h.stappen(3)
+    h.vast_vermogen = 1750
+    h.fase_rest = 800
+    for _ in range(10):
+        b = h.stap()
+        assert b.vermogen == 3800, "het commando blijft veilig"
+        assert b.fase_voorzorg
+        assert "fase" not in b.reden
+    assert not any("ase" in x for x in h.log)
+    h.fase_rest = 3000  # nu is de ruimte echt minder dan hij neemt
+    b = h.stap()
+    assert b.vermogen <= 1600
+    assert not b.fase_voorzorg
+    assert sum("Fase zit vol" in x for x in h.log) == 1
+
+
+def test_fasemelding_knippert_niet_rond_de_marge():
+    h = fasehuis(Modus.SNEL_LADEN, rest=2000)
+    h.stappen(3)
+    for w in (2350, 2250, 2350, 2250):
+        h.vast_vermogen = w
+        h.stap()
+    assert sum("ase" in x and "Laden" not in x for x in h.log) == 1
+
+
 def test_fase_helemaal_vol():
     assert fasehuis(Modus.SNEL_LADEN, rest=4590).stap().vermogen == 0
 

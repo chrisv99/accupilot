@@ -19,6 +19,7 @@ from custom_components.accupilot.const import DOMAIN
 from custom_components.accupilot.diagnostics import (
     async_get_config_entry_diagnostics,
 )
+from custom_components.accupilot.kern.model import Besluit
 
 RUST = {"inputLimit": 0, "outputLimit": 0, "smartMode": 0}
 
@@ -586,3 +587,14 @@ async def test_zelf_ingrijpen_stopt_het_wachten(hass, entry, staat, doe, hoe):
     assert not entry.runtime_data.wacht_op_opdracht
     uit = "on" if hoe == "stop" else "off"
     assert staat("switch.externe_opdrachten") == uit
+
+
+async def test_geen_bijstelling_in_de_log_als_de_batterij_zelf_minder_doet(entry, log):
+    """Bijna vol: het commando zakt uit voorzorg, de batterij merkt er niets van."""
+    c = entry.runtime_data
+    c._gelogd_vermogen = 4000
+    c._log_bijstelling(Besluit(vermogen=3800, fase_voorzorg=True), True)
+    c._log_bijstelling(Besluit(vermogen=4000), True)
+    assert not any("bijgesteld" in x for x in log())
+    c._log_bijstelling(Besluit(vermogen=3000, reden="x, begrensd door de fase"), True)
+    assert any("3000 W, begrensd door de fase" in x for x in log())

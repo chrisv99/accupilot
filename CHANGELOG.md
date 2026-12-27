@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.3.5 (27 december 2026)
+
+- *Fase zit vol* komt alleen nog in de log als de fase de batterij echt afremt. Neemt een bijna volle batterij zelf al minder op, dan blijft de melding weg. De bewaking zelf is niet veranderd
+
 ## 0.3.4 (26 december 2026)
 
 - Liep er voor een herstart een opdracht, dan wacht de batterij daarna hooguit 60 seconden stil op een nieuwe. Zo volgt hij niet eerst kort de gekozen modus

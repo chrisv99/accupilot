@@ -296,3 +296,5 @@ class Besluit:
     gebeurtenissen: list[str] = field(default_factory=list)
     problemen: list[str] = field(default_factory=list)
     handmatig_verlopen: bool = False
+    # De fase begrenst alleen het commando; de batterij doet zelf al minder.
+    fase_voorzorg: bool = False

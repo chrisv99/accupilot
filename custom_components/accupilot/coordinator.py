@@ -293,6 +293,8 @@ class ZendureCoordinator(DataUpdateCoordinator[Toestand]):
 
     def _log_bijstelling(self, b: Besluit, uitgevoerd: bool) -> None:
         """Log een ander vermogen; starten en stoppen staan al in de log."""
+        if b.fase_voorzorg:
+            return  # de batterij doet zelf al minder: er verandert niets
         if b.gebeurtenissen or not b.vermogen:
             self._gelogd_vermogen = b.vermogen
         elif uitgevoerd and b.vermogen != self._gelogd_vermogen:
